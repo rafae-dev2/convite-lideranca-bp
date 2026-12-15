@@ -123,7 +123,7 @@
         }
 
         /* =====================================================================
-           CABEÇALHO CORPORATIVO BRANCO COM LOGOTIPO OFICIAL HORIZONTAL
+           CABEÇALHO FIXO ESMERALDA COM LOGOTIPO OFICIAL EM BRANCO
            ===================================================================== */
         .site-header {
             position: fixed;
@@ -131,16 +131,17 @@
             left: 0;
             right: 0;
             z-index: 40;
-            background: rgba(255, 255, 255, 0.97);
+            background: rgba(5, 34, 20, 0.90);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            padding-block: 0.68rem;
-            transition: box-shadow 200ms var(--ease-out);
+            border-bottom: 1px solid rgba(217, 161, 54, 0.28);
+            padding-block: 0.65rem;
+            transition: box-shadow 200ms var(--ease-out), background-color 200ms var(--ease-out);
         }
 
         .site-header.is-scrolled {
-            box-shadow: 0 8px 24px rgba(17, 22, 19, 0.10);
+            background: rgba(5, 30, 17, 0.96);
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
         }
 
         .header-inner {
@@ -157,9 +158,9 @@
         }
 
         .brand-logo-img {
-            height: 40px;
+            height: 36px;
             width: auto;
-            max-width: 220px;
+            max-width: 205px;
             object-fit: contain;
         }
 
@@ -173,7 +174,7 @@
         .site-nav a {
             font-size: var(--text-sm);
             font-weight: 600;
-            color: var(--ink);
+            color: rgba(252, 249, 240, 0.90);
             white-space: nowrap;
             padding-block: 0.25rem;
             position: relative;
@@ -187,7 +188,7 @@
             right: 0;
             bottom: 0;
             height: 2px;
-            background: var(--gold);
+            background: var(--gold-bright);
             transform: scaleX(0);
             transform-origin: left;
             transition: transform 200ms var(--ease-out);
@@ -195,7 +196,7 @@
 
         .site-nav a:hover,
         .site-nav a:focus-visible {
-            color: var(--gold-deep);
+            color: var(--gold-bright);
             outline: none;
         }
 
@@ -206,8 +207,8 @@
 
         @media (max-width: 640px) {
             .brand-logo-img {
-                height: 30px;
-                max-width: 156px;
+                height: 28px;
+                max-width: 148px;
             }
             .site-nav {
                 gap: 0.9rem;
@@ -218,45 +219,159 @@
         }
 
         /* =====================================================================
-           1. HERO BANNER: TÍTULO DOURADO ESCULPIDO + PANORAMA LOGÍSTICO COMPLETO
-           (Texto dourado acima + arte 100% livre sem cobrir caminhão ou personagem)
+           1. HERO BANNER IDÊNTICO À ARTE OFICIAL:
+              Esmeralda real, moldura dourada dupla, luzes quentes, logo branco,
+              título Cinzel 3D metálico com brilhos e placa dourada
            ===================================================================== */
         .hero-section {
             position: relative;
             background:
-                radial-gradient(ellipse 80% 42% at 50% 0%, #195437 0%, #0D3120 55%, #092116 100%);
-            padding-top: clamp(5.25rem, 8.5vh, 6.25rem);
+                radial-gradient(ellipse 74% 58% at 50% 40%, #0E5432 0%, #083921 52%, #052515 100%);
+            padding-top: clamp(4.75rem, 8vh, 5.75rem);
             overflow: hidden;
         }
 
-        .hero-header-block {
+        .hero-crest-stage {
+            position: relative;
+            max-width: 1120px;
+            margin-inline: auto;
+            padding: clamp(2rem, 4.5vw, 3.25rem) clamp(1.25rem, 4vw, 3rem) clamp(2.1rem, 4vw, 2.85rem);
             text-align: center;
-            padding-bottom: clamp(1.75rem, 3.2vw, 2.5rem);
+            isolation: isolate;
+        }
+
+        /* Moldura arquitetônica dourada dupla igual à arte */
+        .hero-filigree-outer {
+            position: absolute;
+            inset: 14px clamp(12px, 3vw, 28px) 0;
+            border: 1.5px solid rgba(232, 192, 92, 0.58);
+            border-bottom: none;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-filigree-inner {
+            position: absolute;
+            inset: 22px clamp(20px, 3.6vw, 36px) 0;
+            border: 1px solid rgba(232, 192, 92, 0.30);
+            border-bottom: none;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Luzes quentes (gambiarra) nos cantos superiores */
+        .hero-lights-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 118px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-header-block {
             position: relative;
             z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Logotipo oficial Branco Peres em destaque centralizado (branco sobre esmeralda) */
+        .hero-brand-logo {
+            height: clamp(46px, 6.2vw, 74px);
+            width: auto;
+            max-width: min(84vw, 360px);
+            object-fit: contain;
+            margin-bottom: clamp(1rem, 2.2vw, 1.5rem);
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+        }
+
+        /* Título 3D dourado metálico esculpido com brilhos de estrela nas pontas */
+        .hero-title-wrap {
+            position: relative;
+            display: inline-block;
+            max-width: 100%;
         }
 
         .hero-title {
             margin: 0 auto;
-            max-width: 18ch;
             font-family: var(--font-display);
-            font-size: clamp(1.58rem, 5.1vw, 4.1rem);
+            font-size: clamp(1.52rem, 5.2vw, 4.15rem);
             font-weight: 800;
             line-height: 1.08;
-            letter-spacing: 0;
-            background: linear-gradient(180deg, #FFF5C8 0%, #F0C45C 48%, #C38820 100%);
+            letter-spacing: 0.015em;
+            text-transform: uppercase;
+            position: relative;
+            color: #F4CC6A;
+            background: linear-gradient(180deg,
+                #FFF9D6 0%,
+                #FBE08C 24%,
+                #DDA032 54%,
+                #F7D97E 76%,
+                #B07314 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.45));
+            filter:
+                drop-shadow(0 2px 0 #5C3A06)
+                drop-shadow(0 4px 0 rgba(36, 22, 3, 0.85))
+                drop-shadow(0 12px 24px rgba(0, 0, 0, 0.62));
         }
 
-        .hero-subtitle {
-            margin: 0.9rem auto 0;
-            max-width: 54ch;
-            font-size: var(--text-body);
-            color: rgba(252, 249, 240, 0.88);
-            font-weight: 500;
+        .hero-title-line {
+            display: block;
+        }
+
+        /* Brilhos sutis de estrela dourada nas extremidades (igual à arte) */
+        .title-glint {
+            position: absolute;
+            width: clamp(26px, 3.8vw, 44px);
+            height: clamp(26px, 3.8vw, 44px);
+            pointer-events: none;
+            filter: drop-shadow(0 0 8px rgba(255, 241, 178, 0.9));
+        }
+
+        .title-glint-left {
+            top: -10px;
+            left: -12px;
+        }
+
+        .title-glint-right {
+            top: -10px;
+            right: -12px;
+        }
+
+        /* Placa dourada metálica "VOCÊ É NOSSO CONVIDADO!" */
+        .hero-guest-plaque {
+            margin-top: clamp(1rem, 2.2vw, 1.45rem);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.52rem clamp(1.2rem, 3vw, 2.15rem);
+            border-radius: 6px;
+            border: 1.5px solid #FCE49C;
+            background: linear-gradient(180deg, #F6D884 0%, #D99E34 52%, #B97E18 100%);
+            color: #261604;
+            font-family: var(--font-sans);
+            font-size: clamp(0.84rem, 1.35vw, 1.02rem);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            box-shadow:
+                0 8px 22px rgba(0, 0, 0, 0.42),
+                inset 0 1px 0 rgba(255, 252, 232, 0.72);
+        }
+
+        .plaque-rivet {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #6B4408;
+            box-shadow: 0 1px 0 rgba(255, 245, 200, 0.7);
+            flex-shrink: 0;
         }
 
         /* Faixa panorâmica full-width com a arte completa (Axor + Colhedora + Usina + Personagem) */
@@ -265,7 +380,7 @@
             width: 100%;
             max-width: 1440px;
             margin-inline: auto;
-            border-top: 1px solid var(--gold-line);
+            border-top: 2px solid var(--gold);
             border-bottom: 3px solid var(--gold);
             background: #091B12;
         }
@@ -281,6 +396,15 @@
         }
 
         @media (max-width: 640px) {
+            .hero-crest-stage {
+                padding-top: 2.25rem;
+                padding-bottom: 1.65rem;
+            }
+            .hero-lights-svg {
+                height: 76px;
+            }
+            .title-glint-left { left: -4px; top: -8px; }
+            .title-glint-right { right: -4px; top: -8px; }
             .hero-panorama-img {
                 aspect-ratio: 16 / 10;
                 object-position: 62% 38%;
@@ -883,11 +1007,11 @@
     </style>
 </head>
 <body>
-    <!-- Cabeçalho corporativo branco com o logotipo oficial horizontal -->
+    <!-- Cabeçalho fixo esmeralda com logotipo oficial em branco -->
     <header id="site-header" class="site-header">
         <div class="container header-inner">
             <a href="#topo" class="brand-logo-link" aria-label="Branco Peres Agribusiness">
-                <img src="./assets/logo-branco-peres-header.png" alt="Branco Peres Agribusiness" class="brand-logo-img">
+                <img src="./assets/logo-branco-peres-white.png" alt="Branco Peres Agribusiness" class="brand-logo-img">
             </a>
             <nav class="site-nav" aria-label="Navegação do convite">
                 <a href="#informacoes" class="nav-hide-sm">Informações</a>
@@ -899,13 +1023,63 @@
     </header>
 
     <main id="topo">
-        <!-- 1. TOPO COM FONTE DOURADA DA ARTE + PANORAMA COMPLETO (CAMINHÃO, COLHEDORA, USINA E PERSONAGEM) -->
+        <!-- 1. TOPO IDÊNTICO À ARTE OFICIAL + PANORAMA COMPLETO -->
         <section class="hero-section" aria-label="Abertura do convite">
-            <div class="container hero-header-block">
-                <h1 class="hero-title">Confraternização Liderança Logística</h1>
-                <p class="hero-subtitle">
-                    Você é nosso convidado para celebrar as conquistas da safra com boa conversa, churrasco e integração.
-                </p>
+            <div class="hero-crest-stage">
+                <div class="hero-filigree-outer" aria-hidden="true"></div>
+                <div class="hero-filigree-inner" aria-hidden="true"></div>
+
+                <!-- Luzes quentes (gambiarra) nos dois cantos superiores -->
+                <svg class="hero-lights-svg" viewBox="0 0 1120 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FFF7CC" stop-opacity="0.95"/>
+                            <stop offset="35%" stop-color="#F5C34B" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="#F5C34B" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <!-- Fio esquerdo -->
+                    <path d="M0 78 Q170 52 340 0" stroke="#1E2822" stroke-width="2.2"/>
+                    <!-- Fio direito -->
+                    <path d="M1120 78 Q950 52 780 0" stroke="#1E2822" stroke-width="2.2"/>
+                    <!-- Lâmpadas esquerdas -->
+                    <g><circle cx="62" cy="70" r="24" fill="url(#bulbGlow)"/><ellipse cx="62" cy="72" rx="5.5" ry="8" fill="#FFE899"/></g>
+                    <g><circle cx="148" cy="56" r="24" fill="url(#bulbGlow)"/><ellipse cx="148" cy="58" rx="5.5" ry="8" fill="#FFE899"/></g>
+                    <g><circle cx="232" cy="36" r="24" fill="url(#bulbGlow)"/><ellipse cx="232" cy="38" rx="5.5" ry="8" fill="#FFE899"/></g>
+                    <g><circle cx="305" cy="14" r="20" fill="url(#bulbGlow)"/><ellipse cx="305" cy="16" rx="4.5" ry="6.5" fill="#FFE899"/></g>
+                    <!-- Lâmpadas direitas -->
+                    <g><circle cx="1058" cy="70" r="24" fill="url(#bulbGlow)"/><ellipse cx="1058" cy="72" rx="5.5" ry="8" fill="#FFE899"/></g>
+                    <g><circle cx="972" cy="56" r="24" fill="url(#bulbGlow)"/><ellipse cx="972" cy="58" rx="5.5" ry="8" fill="#FFE899"/></g>
+                    <g><circle cx="888" cy="36" r="24" fill="url(#bulbGlow)"/><ellipse cx="888" cy="38" rx="5.5" ry="8" fill="#FFE899"/></g>
+                    <g><circle cx="815" cy="14" r="20" fill="url(#bulbGlow)"/><ellipse cx="815" cy="16" rx="4.5" ry="6.5" fill="#FFE899"/></g>
+                </svg>
+
+                <div class="hero-header-block">
+                    <img src="./assets/logo-branco-peres-white.png" alt="Branco Peres Agribusiness" class="hero-brand-logo">
+
+                    <div class="hero-title-wrap">
+                        <!-- Brilho esquerdo -->
+                        <svg class="title-glint title-glint-left" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <path d="M32 2L35.5 28.5L62 32L35.5 35.5L32 62L28.5 35.5L2 32L28.5 28.5L32 2Z" fill="#FFF8D6"/>
+                        </svg>
+
+                        <h1 class="hero-title">
+                            <span class="hero-title-line">Confraternização</span>
+                            <span class="hero-title-line">Liderança Logística</span>
+                        </h1>
+
+                        <!-- Brilho direito -->
+                        <svg class="title-glint title-glint-right" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <path d="M32 2L35.5 28.5L62 32L35.5 35.5L32 62L28.5 35.5L2 32L28.5 28.5L32 2Z" fill="#FFF8D6"/>
+                        </svg>
+                    </div>
+
+                    <div class="hero-guest-plaque">
+                        <span class="plaque-rivet" aria-hidden="true"></span>
+                        <span>Você é nosso convidado!</span>
+                        <span class="plaque-rivet" aria-hidden="true"></span>
+                    </div>
+                </div>
             </div>
 
             <div class="hero-panorama-wrap">
