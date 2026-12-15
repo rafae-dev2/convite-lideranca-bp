@@ -499,12 +499,138 @@
         }
 
         /* =====================================================================
-           2. PAGAMENTO VIA PIX (BRANCO ARQUITETÔNICO · COPIA E COLA R$ 100,00)
+           2. LOCALIZAÇÃO DEDICADA COM GOOGLE MAPS REAL + BOTÕES MAPS E WAZE
+           ===================================================================== */
+        .location-section {
+            background: var(--surface);
+            padding-block: clamp(3.25rem, 6.5vw, 5rem);
+            border-top: 3px solid var(--gold);
+            border-bottom: 1px solid var(--border);
+            scroll-margin-top: 72px;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+            gap: clamp(1.75rem, 4vw, 3.25rem);
+            align-items: center;
+        }
+
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.35rem;
+        }
+
+        .venue-card-meta {
+            padding-block: 1.15rem;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .venue-name {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: var(--text-body);
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .venue-line {
+            margin: 0;
+            font-size: var(--text-body);
+            color: var(--ink-secondary);
+        }
+
+        .venue-schedule {
+            margin: 0.35rem 0 0;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--gold-deep);
+        }
+
+        .nav-actions-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.9rem;
+        }
+
+        .nav-secondary-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.35rem;
+        }
+
+        .btn-dark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            padding: 0.94rem 1.75rem;
+            border: 1px solid var(--obsidian);
+            border-radius: 6px;
+            background: var(--obsidian);
+            color: var(--white);
+            font-size: var(--text-body);
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(17, 19, 21, 0.16);
+            transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+        }
+
+        .btn-dark:hover {
+            background: #23272D;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(17, 19, 21, 0.24);
+        }
+
+        .btn-dark:active { transform: translateY(0); }
+
+        .btn-dark:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 360px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background: #E9ECEF;
+            box-shadow: 0 18px 42px rgba(17, 19, 21, 0.10);
+        }
+
+        .map-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        @media (max-width: 860px) {
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+            .map-frame {
+                height: 290px;
+            }
+            .btn-dark {
+                width: 100%;
+            }
+        }
+
+        /* =====================================================================
+           3. PAGAMENTO VIA PIX (BRANCO ARQUITETÔNICO · COPIA E COLA R$ 100,00)
            ===================================================================== */
         .pix-section {
             background: var(--white);
             padding-block: clamp(3.25rem, 6.5vw, 5rem);
-            border-top: 3px solid var(--gold);
             scroll-margin-top: 72px;
         }
 
@@ -682,7 +808,7 @@
         }
 
         /* =====================================================================
-           3. RODAPÉ EXECUTIVO EM GRAFITE CARBONO
+           4. RODAPÉ EXECUTIVO EM GRAFITE CARBONO
            ===================================================================== */
         .site-footer {
             background: var(--obsidian);
@@ -713,34 +839,9 @@
             margin-top: 2.25rem;
             padding-top: 1.35rem;
             border-top: 1px solid var(--border-dark);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
+            text-align: center;
             font-size: var(--text-sm);
             color: rgba(255, 255, 255, 0.72);
-        }
-
-        .footer-config-btn {
-            background: none;
-            border: none;
-            padding: 0.2rem 0;
-            color: var(--gold-bright);
-            font-size: var(--text-sm);
-            font-weight: 600;
-            cursor: pointer;
-            border-bottom: 1px solid rgba(242, 183, 5, 0.45);
-            transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
-        }
-
-        .footer-config-btn:hover {
-            color: var(--white);
-            border-bottom-color: var(--white);
-        }
-
-        @media (max-width: 640px) {
-            .footer-bottom { justify-content: center; }
         }
 
         /* =====================================================================
@@ -793,7 +894,7 @@
         }
 
         /* =====================================================================
-           TOAST + PAINEL DO ORGANIZADOR (LINK DO GRUPO, PIX E LOCAL)
+           TOAST DE FEEDBACK + LINKS SECUNDÁRIOS CLAROS
            ===================================================================== */
         .toast {
             position: fixed;
@@ -823,118 +924,10 @@
             transform: translate(-50%, 0);
         }
 
-        .drawer-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 70;
-            background: rgba(17, 19, 21, 0.56);
-            backdrop-filter: blur(4px);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 220ms var(--ease-out);
-        }
-
-        .drawer-backdrop.is-open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .organizer-drawer {
-            position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 80;
-            width: min(440px, 100vw);
-            background: var(--white);
-            border-left: 1px solid var(--border);
-            padding: 1.65rem;
-            overflow-y: auto;
-            transform: translateX(100%);
-            transition: transform 240ms var(--ease-out);
-            display: flex;
-            flex-direction: column;
-            gap: 1.1rem;
-        }
-
-        .organizer-drawer.is-open {
-            transform: translateX(0);
-        }
-
-        .drawer-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 0.9rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .drawer-head h2 {
-            margin: 0;
-            font-family: var(--font-display);
-            font-size: var(--text-heading);
-            color: var(--ink);
-        }
-
-        .drawer-close {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--ink);
-            width: 36px;
-            height: 36px;
-            border-radius: 6px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .field-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-        }
-
-        .field-label {
-            font-size: var(--text-sm);
-            font-weight: 600;
-            color: var(--ink);
-        }
-
-        .field-input {
-            width: 100%;
-            padding: 0.78rem 0.9rem;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            background: var(--white);
-            color: var(--ink);
-            font-size: var(--text-body);
-            outline: none;
-            transition: border-color 180ms var(--ease-out);
-        }
-
-        .field-input:focus {
-            border-color: var(--gold);
-        }
-
-        .form-two-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.85rem;
-        }
-
-        .drawer-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            padding-top: 0.75rem;
-            border-top: 1px solid var(--border);
-        }
-
         .text-link {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
+            gap: 0.45rem;
             background: none;
             border: none;
             padding: 0.2rem 0;
@@ -943,6 +936,14 @@
             font-weight: 600;
             cursor: pointer;
             border-bottom: 1.5px solid rgba(166, 110, 4, 0.35);
+            transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+        }
+
+        .text-link:hover,
+        .text-link:focus-visible {
+            color: var(--ink);
+            border-bottom-color: var(--ink);
+            outline: none;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -963,14 +964,15 @@
             </a>
             <nav class="site-nav" aria-label="Navegação do convite">
                 <a href="#convite" class="nav-hide-sm">Convite</a>
+                <a href="#localizacao">Localização</a>
                 <a href="#pix">Pix</a>
-                <a href="#confirmar">Grupo WhatsApp</a>
+                <a href="#confirmar" class="nav-hide-sm">Grupo WhatsApp</a>
             </nav>
         </div>
     </header>
 
     <main>
-        <!-- 1. PALCO PRINCIPAL: ARTE OFICIAL EM DESTAQUE + CENTRAL DE CONFIRMAÇÃO E ROTAS -->
+        <!-- 1. PALCO PRINCIPAL: ARTE OFICIAL EM DESTAQUE + CENTRAL DE CONFIRMAÇÃO -->
         <section id="convite" class="hero-stage" aria-label="Convite oficial">
             <img src="./assets/bg-safra-ouro.jpg" alt="" class="hero-backdrop-photo" aria-hidden="true">
             <div class="hero-backdrop-scrim" aria-hidden="true"></div>
@@ -998,7 +1000,7 @@
                         </div>
                     </div>
 
-                    <!-- Central Executiva de Confirmação, Contagem, Agenda e Rota -->
+                    <!-- Central Executiva de Confirmação, Contagem e Agenda -->
                     <div id="confirmar" class="hero-command" style="scroll-margin-top: 86px;">
                         <div>
                             <h1 class="hero-title">Confraternização Liderança Logística</h1>
@@ -1050,20 +1052,71 @@
                             </button>
                             <a id="google-cal-link" href="#" target="_blank" rel="noopener noreferrer" class="dark-action-link">Google Agenda</a>
                             <button type="button" id="download-ics-btn" class="dark-action-link">iPhone (.ics)</button>
-                            <a id="maps-link" href="https://maps.app.goo.gl/zWMos1fAtTdSo6hM7?g_st=ac" target="_blank" rel="noopener noreferrer" class="dark-action-link">Google Maps</a>
-                            <a id="waze-link" href="#" target="_blank" rel="noopener noreferrer" class="dark-action-link">Waze</a>
-                        </div>
-
-                        <div class="venue-strip">
-                            <span class="venue-label">Local do evento</span>
-                            <span id="info-location" class="venue-address">Zambianqui Eventos, Alameda Gildomar Pax Pedroso, 42 - Vista Verde 2, Adamantina</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. PAGAMENTO VIA PIX COPIA E COLA (TRAVADO EM R$ 100,00) + QR CODE -->
+        <!-- 2. LOCALIZAÇÃO REAL COM MAPA DO GOOGLE + ROTAS GOOGLE MAPS E WAZE -->
+        <section id="localizacao" class="location-section" aria-label="Localização do evento">
+            <div class="container">
+                <div class="location-grid">
+                    <div class="location-info">
+                        <div>
+                            <h2 class="section-heading">Localização e como chegar</h2>
+                            <p class="section-sub">
+                                Abra a rota diretamente no Google Maps ou no Waze para chegar com facilidade ao local da confraternização.
+                            </p>
+                        </div>
+
+                        <div class="venue-card-meta">
+                            <h3 class="venue-name">Zambianqui Eventos</h3>
+                            <p class="venue-line">Alameda Gildomar Pax Pedroso, 42</p>
+                            <p class="venue-line">Vista Verde 2 · Adamantina - SP · CEP 17800-000</p>
+                            <p class="venue-schedule">Sábado, 30 de janeiro · A partir das 11h00</p>
+                        </div>
+
+                        <div class="nav-actions-stack">
+                            <a id="maps-link" href="https://maps.app.goo.gl/zWMos1fAtTdSo6hM7?g_st=ac" target="_blank" rel="noopener noreferrer" class="btn-dark">
+                                <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657 13.414 20.9a2 2 0 0 1-2.828 0l-4.243-4.243a8 8 0 1 1 11.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                </svg>
+                                <span>Abrir no Google Maps</span>
+                            </a>
+
+                            <div class="nav-secondary-row">
+                                <a id="waze-link" href="https://waze.com/ul?q=Zambianqui%20Eventos%2C%20Alameda%20Gildomar%20Pax%20Pedroso%2C%2042%2C%20Adamantina%20SP&navigate=yes" target="_blank" rel="noopener noreferrer" class="text-link">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z"/>
+                                    </svg>
+                                    <span>Abrir no Waze</span>
+                                </a>
+                                <button type="button" id="copy-address-btn" class="text-link">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-6 12h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z"/>
+                                    </svg>
+                                    <span>Copiar endereço</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-frame">
+                        <iframe
+                            title="Mapa de localização · Zambianqui Eventos, Adamantina"
+                            src="https://maps.google.com/maps?q=Zambianqui+Eventos,+Alameda+Gildomar+Pax+Pedroso,+42,+Vista+Verde+2,+Adamantina+-+SP,+17800-000&hl=pt-BR&z=16&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PAGAMENTO VIA PIX COPIA E COLA (TRAVADO EM R$ 100,00) + QR CODE -->
         <section id="pix" class="pix-section" aria-label="Pagamento via Pix">
             <div class="container">
                 <h2 class="section-heading">Pagamento via Pix</h2>
@@ -1114,7 +1167,7 @@
         </section>
     </main>
 
-    <!-- 3. RODAPÉ EXECUTIVO -->
+    <!-- 4. RODAPÉ EXECUTIVO -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-rule" aria-hidden="true"></div>
@@ -1124,7 +1177,6 @@
 
             <div class="footer-bottom">
                 <span>Branco Peres Agribusiness · Confraternização Liderança Logística</span>
-                <button type="button" id="open-organizer-btn" class="footer-config-btn">Configurar dados do convite</button>
             </div>
         </div>
     </footer>
@@ -1146,54 +1198,6 @@
         </svg>
         <span id="toast-message">Concluído.</span>
     </div>
-
-    <!-- Painel do Organizador -->
-    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
-    <aside id="organizer-drawer" class="organizer-drawer" aria-label="Configurar dados do convite" aria-hidden="true">
-        <div class="drawer-head">
-            <h2>Dados do convite</h2>
-            <button type="button" id="close-organizer-btn" class="drawer-close" aria-label="Fechar">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
-                </svg>
-            </button>
-        </div>
-
-        <div class="field-group">
-            <label for="cfg-group" class="field-label">Link do grupo do WhatsApp da Confraternização</label>
-            <input type="url" id="cfg-group" class="field-input" placeholder="https://chat.whatsapp.com/SEU_LINK_AQUI">
-        </div>
-        <div class="field-group">
-            <label for="cfg-pix" class="field-label">Chave Pix (CPF, celular +55, e-mail ou aleatória)</label>
-            <input type="text" id="cfg-pix" class="field-input">
-        </div>
-        <div class="form-two-col">
-            <div class="field-group">
-                <label for="cfg-receiver" class="field-label">Recebedor</label>
-                <input type="text" id="cfg-receiver" class="field-input">
-            </div>
-            <div class="field-group">
-                <label for="cfg-value" class="field-label">Valor (R$)</label>
-                <input type="number" id="cfg-value" step="0.01" min="0" class="field-input tabular">
-            </div>
-        </div>
-        <div class="field-group">
-            <label for="cfg-location" class="field-label">Local do evento</label>
-            <input type="text" id="cfg-location" class="field-input">
-        </div>
-        <div class="field-group">
-            <label for="cfg-maps" class="field-label">Link do Google Maps</label>
-            <input type="url" id="cfg-maps" class="field-input">
-        </div>
-
-        <div class="drawer-actions">
-            <button type="button" id="apply-config-btn" class="btn-gold" style="width: 100%;">Aplicar alterações</button>
-            <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
-                <button type="button" id="copy-share-link-btn" class="text-link">Copiar link pronto</button>
-                <button type="button" id="export-html-btn" class="text-link">Baixar HTML atualizado</button>
-            </div>
-        </div>
-    </aside>
 
     <script>
         /* =====================================================================
@@ -1591,12 +1595,11 @@
 
         function renderConfigToUI() {
             const price = formatCurrency(CONFIG.valorPix);
-            document.getElementById("info-location").textContent = CONFIG.localNome;
             document.getElementById("maps-link").href = CONFIG.localMapsUrl;
             document.getElementById("waze-link").href = `https://waze.com/ul?q=${encodeURIComponent(CONFIG.localNome)}&navigate=yes`;
 
             document.getElementById("pix-amount-display").textContent = price;
-            document.getElementById("pix-receiver-display").textContent = `${CONFIG.nomeRecebedor} · ${CONFIG.chavePix}`;
+            document.getElementById("pix-receiver-display").textContent = `${CONFIG.nomeRecebedor} · CPF ${CONFIG.chavePix}`;
             document.getElementById("whatsapp-group-btn").href = CONFIG.whatsappGrupoUrl;
 
             const dtStart = CONFIG.dataAlvoISO.replace(/[-:]/g, "").slice(0, 15);
@@ -1630,7 +1633,7 @@
                 copyLbl.textContent = "Copiar Pix Copia e Cola";
             } else {
                 box.textContent = CONFIG.chavePix;
-                copyLbl.textContent = "Copiar chave Pix";
+                copyLbl.textContent = "Copiar chave CPF";
             }
 
             if (real && br) {
@@ -1720,98 +1723,11 @@
             document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
         }
 
-        function setupOrganizerDrawer() {
-            const backdrop = document.getElementById("drawer-backdrop");
-            const drawer = document.getElementById("organizer-drawer");
-            const f = {
-                group: document.getElementById("cfg-group"),
-                pix: document.getElementById("cfg-pix"),
-                receiver: document.getElementById("cfg-receiver"),
-                value: document.getElementById("cfg-value"),
-                location: document.getElementById("cfg-location"),
-                maps: document.getElementById("cfg-maps")
-            };
-
-            const open = () => {
-                f.group.value = isGrupoUrlReal(CONFIG.whatsappGrupoUrl) ? CONFIG.whatsappGrupoUrl : "";
-                f.pix.value = isChavePixReal(CONFIG.chavePix) ? CONFIG.chavePix : "";
-                f.receiver.value = CONFIG.nomeRecebedor;
-                f.value.value = Number(CONFIG.valorPix).toFixed(2);
-                f.location.value = CONFIG.localNome;
-                f.maps.value = CONFIG.localMapsUrl;
-                backdrop.classList.add("is-open");
-                drawer.classList.add("is-open");
-                backdrop.setAttribute("aria-hidden", "false");
-                drawer.setAttribute("aria-hidden", "false");
-            };
-
-            const close = () => {
-                backdrop.classList.remove("is-open");
-                drawer.classList.remove("is-open");
-                backdrop.setAttribute("aria-hidden", "true");
-                drawer.setAttribute("aria-hidden", "true");
-            };
-
-            const sync = () => {
-                CONFIG.whatsappGrupoUrl = f.group.value.trim() || "https://chat.whatsapp.com/INSERIR-LINK-DO-GRUPO";
-                CONFIG.chavePix = f.pix.value.trim() || "226.933.558-93";
-                CONFIG.nomeRecebedor = f.receiver.value.trim() || "Everton";
-                CONFIG.valorPix = parseFloat(f.value.value) || 100.00;
-                CONFIG.localNome = f.location.value.trim() || "Zambianqui Eventos, Alameda Gildomar Pax Pedroso, 42 - Vista Verde 2, Adamantina";
-                CONFIG.localMapsUrl = f.maps.value.trim() || "https://maps.app.goo.gl/zWMos1fAtTdSo6hM7?g_st=ac";
-            };
-
-            document.getElementById("open-organizer-btn").addEventListener("click", open);
-            document.getElementById("close-organizer-btn").addEventListener("click", close);
-            backdrop.addEventListener("click", close);
-
-            document.getElementById("apply-config-btn").addEventListener("click", () => {
-                sync();
-                renderConfigToUI();
-                close();
-                showToast("Dados atualizados.");
-            });
-
-            document.getElementById("copy-share-link-btn").addEventListener("click", async () => {
-                sync();
-                renderConfigToUI();
-                const url = new URL(window.location.href.split("?")[0]);
-                if (isGrupoUrlReal(CONFIG.whatsappGrupoUrl)) url.searchParams.set("grupo", CONFIG.whatsappGrupoUrl);
-                if (isChavePixReal(CONFIG.chavePix)) url.searchParams.set("pix", CONFIG.chavePix);
-                url.searchParams.set("recebedor", CONFIG.nomeRecebedor);
-                url.searchParams.set("valor", Number(CONFIG.valorPix).toFixed(2));
-                url.searchParams.set("local", CONFIG.localNome);
-                url.searchParams.set("maps", CONFIG.localMapsUrl);
-                const ok = await copyTextSafe(url.toString());
-                showToast(ok ? "Link pronto copiado." : "Não foi possível copiar o link.");
-            });
-
-            document.getElementById("export-html-btn").addEventListener("click", () => {
-                sync();
-                renderConfigToUI();
-                close();
-                const serialized = `/* CONFIG_START */\n        const CONFIG = ${JSON.stringify(CONFIG, null, 12).replace(/\n\}/, "\n        }")};\n        /* CONFIG_END */`;
-                let doc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-                doc = doc.replace(/\/\* CONFIG_START \*\/[\s\S]*?\/\* CONFIG_END \*\//, serialized);
-                const blob = new Blob([doc], { type: "text/html;charset=utf-8" });
-                const u = URL.createObjectURL(blob);
-                const a = document.createElement("a");
-                a.href = u;
-                a.download = "confraternizacao-lideranca-logistica.html";
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(u);
-                showToast("HTML atualizado baixado.");
-            });
-        }
-
         document.addEventListener("DOMContentLoaded", () => {
             applyUrlParams();
             renderConfigToUI();
             startCountdown();
             setupLightbox();
-            setupOrganizerDrawer();
 
             const header = document.getElementById("site-header");
             const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 18);
@@ -1820,6 +1736,11 @@
 
             document.getElementById("smart-calendar-btn").addEventListener("click", handleSmartCalendar);
             document.getElementById("download-ics-btn").addEventListener("click", downloadICS);
+
+            document.getElementById("copy-address-btn").addEventListener("click", async () => {
+                const ok = await copyTextSafe(CONFIG.localNome);
+                showToast(ok ? "Endereço copiado para a área de transferência." : "Não foi possível copiar o endereço.");
+            });
 
             document.getElementById("pix-mode-key").addEventListener("click", () => {
                 pixMode = "key";
@@ -1849,14 +1770,9 @@
             document.getElementById("whatsapp-group-btn").addEventListener("click", (e) => {
                 if (!isGrupoUrlReal(CONFIG.whatsappGrupoUrl)) {
                     e.preventDefault();
-                    showToast("Cole o link do grupo do WhatsApp em Configurar dados do convite.");
-                    document.getElementById("open-organizer-btn").click();
+                    showToast("Link do grupo do WhatsApp em atualização pela organização.");
                 }
             });
-
-            if (new URLSearchParams(window.location.search).get("editar") === "1") {
-                document.getElementById("open-organizer-btn").click();
-            }
         });
     </script>
 </body>
