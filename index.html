@@ -26,45 +26,53 @@
     <meta name="theme-color" content="#FFFFFF">
     <link rel="icon" type="image/png" href="./assets/logo-branco-peres.png">
 
-    <!-- 2 famílias tipográficas de alto impacto executivo (Montserrat + Plus Jakarta Sans) -->
+    <!-- 2 famílias tipográficas inspiradas na arte oficial: Cinzel (títulos dourados) + Plus Jakarta Sans (leitura limpa) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         /* =====================================================================
-           DESIGN SYSTEM EXECUTIVO: GRAFITE CARBONO, BRANCO PURO E OURO DA SAFRA
-           Focado na arte oficial em destaque absoluto + ações diretas em 1 toque
+           PALETA INSPIRADA NA ARTE OFICIAL:
+           Esmeralda profundo no palco do topo, ouro metálico esculpido,
+           pergaminho creme quente no quadro de informações e branco limpo
            ===================================================================== */
         :root {
-            --white: #FFFFFF;
-            --surface: #F5F6F8;
-            --obsidian: #111315;
-            --obsidian-panel: #181B1F;
-            --ink: #111315;
-            --ink-secondary: #4B5563;
-            --ink-muted: #6B7280;
-            --border: #E2E5E9;
-            --border-dark: rgba(255, 255, 255, 0.14);
+            --emerald-top: #0C2E1E;
+            --emerald-mid: #123D28;
+            --obsidian: #111613;
 
-            --gold: #D9960C;
-            --gold-bright: #F2B705;
-            --gold-deep: #A66E04;
-            --gold-line: rgba(242, 183, 5, 0.42);
+            --parchment: #F6EEDB;
+            --parchment-light: #FCF9F0;
+            --white: #FFFFFF;
+            --surface: #F5F6F5;
+
+            --ink: #171A17;
+            --ink-secondary: #48504A;
+            --ink-muted: #656E68;
+            --border: #DFDFDA;
+
+            --gold-bright: #FCE49C;
+            --gold: #D9A136;
+            --gold-deep: #9E6D12;
+            --gold-line: rgba(217, 161, 54, 0.42);
+            --gold-line-soft: rgba(217, 161, 54, 0.24);
 
             --whatsapp: #16A34A;
             --whatsapp-deep: #15803D;
+            --waze: #0284C7;
+            --waze-deep: #0369A1;
 
-            --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
             --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
             /* 3 escalas no corpo abaixo do hero */
-            --text-heading: clamp(1.5rem, 2.6vw, 2.05rem);
+            --text-heading: clamp(1.45rem, 2.5vw, 1.95rem);
             --text-body: 1rem;
             --text-sm: 0.875rem;
 
             --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-            --container: 1100px;
+            --container: 1080px;
         }
 
         *, *::before, *::after {
@@ -73,7 +81,7 @@
 
         html {
             scroll-behavior: smooth;
-            background-color: var(--obsidian);
+            background-color: var(--emerald-top);
             color: var(--ink);
         }
 
@@ -98,7 +106,7 @@
             text-decoration: none;
         }
 
-        button, input {
+        button {
             font-family: inherit;
             font-size: var(--text-body);
         }
@@ -127,12 +135,12 @@
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
-            padding-block: 0.7rem;
+            padding-block: 0.68rem;
             transition: box-shadow 200ms var(--ease-out);
         }
 
         .site-header.is-scrolled {
-            box-shadow: 0 8px 24px rgba(17, 19, 21, 0.09);
+            box-shadow: 0 8px 24px rgba(17, 22, 19, 0.10);
         }
 
         .header-inner {
@@ -159,7 +167,7 @@
             display: flex;
             align-items: center;
             flex-shrink: 0;
-            gap: clamp(1rem, 2.4vw, 2rem);
+            gap: clamp(0.95rem, 2.4vw, 2rem);
         }
 
         .site-nav a {
@@ -199,10 +207,10 @@
         @media (max-width: 640px) {
             .brand-logo-img {
                 height: 30px;
-                max-width: 158px;
+                max-width: 156px;
             }
             .site-nav {
-                gap: 0.95rem;
+                gap: 0.9rem;
             }
             .site-nav a.nav-hide-sm {
                 display: none;
@@ -210,158 +218,132 @@
         }
 
         /* =====================================================================
-           1. PALCO PRINCIPAL ROBUSTO: ARTE OFICIAL EM DESTAQUE + CENTRAL DE AÇÕES
+           1. HERO BANNER: TÍTULO DOURADO ESCULPIDO + PANORAMA LOGÍSTICO COMPLETO
+           (Texto dourado acima + arte 100% livre sem cobrir caminhão ou personagem)
            ===================================================================== */
-        .hero-stage {
+        .hero-section {
             position: relative;
-            isolation: isolate;
-            overflow: hidden;
-            background-color: var(--obsidian);
-            color: var(--white);
-            padding-top: clamp(5.5rem, 9vh, 6.75rem);
-            padding-bottom: clamp(3rem, 6vh, 4.75rem);
-            min-height: 100svh;
-            display: flex;
-            align-items: center;
-        }
-
-        .hero-backdrop-photo {
-            position: absolute;
-            inset: 0;
-            z-index: -2;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            filter: blur(4px) saturate(1.08);
-            transform: scale(1.04);
-        }
-
-        .hero-backdrop-scrim {
-            position: absolute;
-            inset: 0;
-            z-index: -1;
             background:
-                radial-gradient(circle at 28% 45%, rgba(242, 183, 5, 0.14) 0%, transparent 48%),
-                linear-gradient(135deg,
-                    rgba(14, 16, 18, 0.90) 0%,
-                    rgba(17, 19, 21, 0.84) 55%,
-                    rgba(14, 16, 18, 0.95) 100%);
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: minmax(290px, 460px) minmax(0, 1fr);
-            gap: clamp(2rem, 5vw, 4rem);
-            align-items: center;
-        }
-
-        /* Moldura robusta da Arte Oficial (100% íntegra, sem cortes) */
-        .poster-column {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.85rem;
-        }
-
-        .poster-frame-btn {
-            position: relative;
-            display: block;
-            width: 100%;
-            padding: 0;
-            border: 1.5px solid var(--gold-line);
-            border-radius: 10px;
-            background: #0B120E;
+                radial-gradient(ellipse 80% 42% at 50% 0%, #195437 0%, #0D3120 55%, #092116 100%);
+            padding-top: clamp(5.25rem, 8.5vh, 6.25rem);
             overflow: hidden;
-            cursor: zoom-in;
-            box-shadow:
-                0 28px 70px rgba(0, 0, 0, 0.65),
-                0 0 0 1px rgba(255, 255, 255, 0.06);
-            transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
         }
 
-        .poster-frame-btn:hover {
-            transform: translateY(-3px);
-            border-color: var(--gold-bright);
-            box-shadow:
-                0 34px 78px rgba(0, 0, 0, 0.75),
-                0 0 28px rgba(242, 183, 5, 0.18);
-        }
-
-        .poster-frame-btn:focus-visible {
-            outline: 2px solid var(--gold-bright);
-            outline-offset: 4px;
-        }
-
-        .poster-img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .poster-tools {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding-inline: 0.25rem;
-        }
-
-        .poster-tool-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.42rem;
-            background: none;
-            border: none;
-            padding: 0.2rem 0;
-            color: rgba(255, 255, 255, 0.82);
-            font-size: var(--text-sm);
-            font-weight: 500;
-            cursor: pointer;
-            transition: color 180ms var(--ease-out);
-        }
-
-        .poster-tool-link:hover {
-            color: var(--gold-bright);
-        }
-
-        /* Coluna Direita: Comando Executivo (Título, Contagem, Botão Grupo, Agenda e Rotas) */
-        .hero-command {
-            display: flex;
-            flex-direction: column;
-            gap: 1.65rem;
+        .hero-header-block {
+            text-align: center;
+            padding-bottom: clamp(1.75rem, 3.2vw, 2.5rem);
+            position: relative;
+            z-index: 2;
         }
 
         .hero-title {
-            margin: 0;
+            margin: 0 auto;
+            max-width: 18ch;
             font-family: var(--font-display);
-            font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+            font-size: clamp(1.58rem, 5.1vw, 4.1rem);
             font-weight: 800;
-            line-height: 1.05;
-            letter-spacing: -0.03em;
-            color: var(--white);
+            line-height: 1.08;
+            letter-spacing: 0;
+            background: linear-gradient(180deg, #FFF5C8 0%, #F0C45C 48%, #C38820 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.45));
         }
 
         .hero-subtitle {
-            margin: 0.75rem 0 0;
+            margin: 0.9rem auto 0;
+            max-width: 54ch;
             font-size: var(--text-body);
-            color: rgba(255, 255, 255, 0.84);
-            max-width: 50ch;
+            color: rgba(252, 249, 240, 0.88);
+            font-weight: 500;
         }
 
-        /* Contagem Regressiva em destaque dourado */
+        /* Faixa panorâmica full-width com a arte completa (Axor + Colhedora + Usina + Personagem) */
+        .hero-panorama-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 1440px;
+            margin-inline: auto;
+            border-top: 1px solid var(--gold-line);
+            border-bottom: 3px solid var(--gold);
+            background: #091B12;
+        }
+
+        .hero-panorama-img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            max-height: 620px;
+            object-fit: cover;
+            object-position: center 42%;
+            display: block;
+        }
+
+        @media (max-width: 640px) {
+            .hero-panorama-img {
+                aspect-ratio: 16 / 10;
+                object-position: 62% 38%;
+            }
+        }
+
+        /* =====================================================================
+           2. QUADRO ORGANIZADO COM AS INFORMAÇÕES (ESTILO PERGAMINHO DOURADO)
+           ===================================================================== */
+        .info-band {
+            background:
+                linear-gradient(180deg, #0D3120 0%, #0D3120 88px, var(--surface) 88px, var(--surface) 100%);
+            padding-top: 1.5rem;
+            padding-bottom: clamp(3rem, 6vw, 4.5rem);
+            scroll-margin-top: 72px;
+        }
+
+        .info-board {
+            position: relative;
+            background: linear-gradient(180deg, var(--parchment-light) 0%, var(--parchment) 100%);
+            border: 1.5px solid var(--gold);
+            border-radius: 10px;
+            padding: clamp(1.6rem, 3.8vw, 2.75rem);
+            box-shadow:
+                0 24px 56px rgba(10, 26, 18, 0.16),
+                inset 0 0 0 5px rgba(217, 161, 54, 0.14);
+        }
+
+        .board-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem 2.5rem;
+            padding-bottom: 1.85rem;
+            border-bottom: 1px solid var(--gold-line);
+        }
+
+        .section-heading {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: var(--text-heading);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        .section-sub {
+            margin: 0.45rem 0 0;
+            font-size: var(--text-body);
+            color: var(--ink-secondary);
+            max-width: 56ch;
+        }
+
         .countdown-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            border-top: 1px solid var(--border-dark);
-            border-bottom: 1px solid var(--border-dark);
-            padding-block: 1.25rem;
+            grid-template-columns: repeat(4, minmax(68px, 100px));
         }
 
         .countdown-unit {
-            padding-inline: clamp(0.5rem, 1.4vw, 1rem);
-            border-left: 1px solid var(--border-dark);
+            padding-inline: clamp(0.55rem, 1.5vw, 1.05rem);
+            border-left: 1px solid var(--gold-line);
         }
 
         .countdown-unit:first-child {
@@ -375,16 +357,16 @@
             font-size: var(--text-heading);
             font-weight: 800;
             line-height: 1;
-            color: var(--gold-bright);
+            color: var(--gold-deep);
             font-variant-numeric: lining-nums tabular-nums;
         }
 
         .countdown-lbl {
             display: block;
-            margin-top: 0.35rem;
+            margin-top: 0.3rem;
             font-size: var(--text-sm);
-            color: rgba(255, 255, 255, 0.72);
-            font-weight: 500;
+            font-weight: 600;
+            color: var(--ink-muted);
         }
 
         .countdown-done {
@@ -393,125 +375,149 @@
             font-family: var(--font-display);
             font-size: var(--text-heading);
             font-weight: 700;
-            color: var(--gold-bright);
+            color: var(--gold-deep);
         }
 
-        /* Botão Principal: Grupo do WhatsApp */
+        /* 4 informações principais super organizadas */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.5rem;
+            padding-block: 1.85rem;
+            border-bottom: 1px solid var(--gold-line);
+        }
+
+        .fact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.28rem;
+        }
+
+        .fact-label {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--gold-deep);
+        }
+
+        .fact-value {
+            font-size: var(--text-body);
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .fact-sub {
+            font-size: var(--text-sm);
+            color: var(--ink-secondary);
+        }
+
+        /* Rodapé do quadro: Botão do Grupo WhatsApp + Agenda */
+        .board-actions {
+            padding-top: 1.85rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 1.25rem 2rem;
+        }
+
         .btn-whatsapp {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.7rem;
             width: 100%;
-            padding: 1.08rem 1.75rem;
-            border: 1px solid #22C55E;
+            padding: 1.05rem 1.75rem;
+            border: 1px solid var(--whatsapp-deep);
             border-radius: 6px;
             background: linear-gradient(135deg, #1EB854 0%, #15803D 100%);
             color: var(--white);
             font-size: var(--text-body);
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 14px 32px rgba(21, 128, 61, 0.36);
+            box-shadow: 0 12px 26px rgba(21, 128, 61, 0.28);
             transition: transform 180ms var(--ease-out), filter 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
         }
 
         .btn-whatsapp:hover {
-            filter: brightness(1.07);
+            filter: brightness(1.06);
             transform: translateY(-2px);
-            box-shadow: 0 18px 38px rgba(21, 128, 61, 0.45);
+            box-shadow: 0 16px 32px rgba(21, 128, 61, 0.38);
         }
 
         .btn-whatsapp:active { transform: translateY(0); }
 
         .btn-whatsapp:focus-visible {
-            outline: 2px solid #4ADE80;
+            outline: 2px solid #22C55E;
             outline-offset: 3px;
         }
 
         .confirm-note {
-            margin: 0.65rem 0 0;
+            margin: 0.55rem 0 0;
             font-size: var(--text-sm);
-            color: rgba(255, 255, 255, 0.72);
+            color: var(--ink-secondary);
         }
 
-        /* Atalhos rápidos executivos (Agenda, Maps, Waze, Pix) */
-        .quick-links-bar {
+        .agenda-links {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.85rem 1.5rem;
-            padding-top: 0.25rem;
+            gap: 1rem 1.35rem;
         }
 
-        .dark-action-link {
+        .text-link {
             display: inline-flex;
             align-items: center;
-            gap: 0.48rem;
+            gap: 0.42rem;
             background: none;
             border: none;
-            padding: 0.25rem 0;
-            color: var(--gold-bright);
+            padding: 0.22rem 0;
+            color: var(--gold-deep);
             font-size: var(--text-sm);
             font-weight: 600;
             cursor: pointer;
-            border-bottom: 1.5px solid rgba(242, 183, 5, 0.38);
+            border-bottom: 1.5px solid rgba(158, 109, 18, 0.36);
             transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
         }
 
-        .dark-action-link:hover,
-        .dark-action-link:focus-visible {
-            color: var(--white);
-            border-bottom-color: var(--white);
+        .text-link:hover,
+        .text-link:focus-visible {
+            color: var(--ink);
+            border-bottom-color: var(--ink);
             outline: none;
         }
 
-        /* Resumo de local direto */
-        .venue-strip {
-            padding-top: 1.25rem;
-            border-top: 1px solid var(--border-dark);
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-
-        .venue-label {
-            font-size: var(--text-sm);
-            color: rgba(255, 255, 255, 0.64);
-            font-weight: 500;
-        }
-
-        .venue-address {
-            font-size: var(--text-body);
-            color: var(--white);
-            font-weight: 600;
-        }
-
-        @media (max-width: 900px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
+        @media (max-width: 880px) {
+            .facts-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
-            .poster-column {
-                max-width: 440px;
+            .board-actions {
+                grid-template-columns: 1fr;
+            }
+            .countdown-grid {
                 width: 100%;
-                margin-inline: auto;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 520px) {
+            .facts-grid {
+                grid-template-columns: 1fr;
+                gap: 1.15rem;
             }
         }
 
         /* =====================================================================
-           2. LOCALIZAÇÃO DEDICADA COM GOOGLE MAPS REAL + BOTÕES MAPS E WAZE
+           3. LOCALIZAÇÃO REAL + BOTÕES GOOGLE MAPS E WAZE LADO A LADO
            ===================================================================== */
         .location-section {
             background: var(--surface);
-            padding-block: clamp(3.25rem, 6.5vw, 5rem);
-            border-top: 3px solid var(--gold);
+            padding-block: clamp(1rem, 2vw, 1.5rem) clamp(3.25rem, 6vw, 4.75rem);
             border-bottom: 1px solid var(--border);
             scroll-margin-top: 72px;
         }
 
         .location-grid {
             display: grid;
-            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
             gap: clamp(1.75rem, 4vw, 3.25rem);
             align-items: center;
         }
@@ -519,16 +525,16 @@
         .location-info {
             display: flex;
             flex-direction: column;
-            gap: 1.35rem;
+            gap: 1.3rem;
         }
 
         .venue-card-meta {
-            padding-block: 1.15rem;
+            padding-block: 1.1rem;
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            gap: 0.45rem;
+            gap: 0.4rem;
         }
 
         .venue-name {
@@ -545,65 +551,73 @@
             color: var(--ink-secondary);
         }
 
-        .venue-schedule {
-            margin: 0.35rem 0 0;
-            font-size: var(--text-sm);
-            font-weight: 600;
-            color: var(--gold-deep);
+        /* Dois botões lado a lado: Google Maps e Waze */
+        .route-buttons-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
         }
 
-        .nav-actions-stack {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0.9rem;
-        }
-
-        .nav-secondary-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 1.35rem;
-        }
-
-        .btn-dark {
+        .btn-maps {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.65rem;
-            padding: 0.94rem 1.75rem;
+            gap: 0.55rem;
+            padding: 0.92rem 1.15rem;
             border: 1px solid var(--obsidian);
             border-radius: 6px;
             background: var(--obsidian);
             color: var(--white);
-            font-size: var(--text-body);
+            font-size: var(--text-sm);
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 10px 24px rgba(17, 19, 21, 0.16);
+            box-shadow: 0 10px 22px rgba(17, 22, 19, 0.16);
             transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
         }
 
-        .btn-dark:hover {
-            background: #23272D;
+        .btn-maps:hover {
+            background: #232A26;
             transform: translateY(-2px);
-            box-shadow: 0 14px 30px rgba(17, 19, 21, 0.24);
+            box-shadow: 0 14px 28px rgba(17, 22, 19, 0.24);
         }
 
-        .btn-dark:active { transform: translateY(0); }
+        .btn-waze {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.92rem 1.15rem;
+            border: 1px solid var(--waze-deep);
+            border-radius: 6px;
+            background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+            color: var(--white);
+            font-size: var(--text-sm);
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(2, 132, 199, 0.22);
+            transition: transform 180ms var(--ease-out), filter 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+        }
 
-        .btn-dark:focus-visible {
+        .btn-waze:hover {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(2, 132, 199, 0.30);
+        }
+
+        .btn-maps:focus-visible,
+        .btn-waze:focus-visible {
             outline: 2px solid var(--gold);
-            outline-offset: 3px;
+            outline-offset: 2px;
         }
 
         .map-frame {
             width: 100%;
-            height: 360px;
+            height: 350px;
             border: 1px solid var(--border);
             border-radius: 8px;
             overflow: hidden;
             background: #E9ECEF;
-            box-shadow: 0 18px 42px rgba(17, 19, 21, 0.10);
+            box-shadow: 0 18px 42px rgba(17, 22, 19, 0.10);
         }
 
         .map-frame iframe {
@@ -620,35 +634,27 @@
             .map-frame {
                 height: 290px;
             }
-            .btn-dark {
-                width: 100%;
+        }
+
+        @media (max-width: 460px) {
+            .route-buttons-row {
+                gap: 0.6rem;
+            }
+            .btn-maps,
+            .btn-waze {
+                padding: 0.85rem 0.65rem;
+                font-size: 0.8125rem;
+                gap: 0.38rem;
             }
         }
 
         /* =====================================================================
-           3. PAGAMENTO VIA PIX (BRANCO ARQUITETÔNICO · COPIA E COLA R$ 100,00)
+           4. PAGAMENTO VIA PIX (BRANCO LIMPO · COPIA E COLA R$ 100,00 + QR)
            ===================================================================== */
         .pix-section {
             background: var(--white);
             padding-block: clamp(3.25rem, 6.5vw, 5rem);
             scroll-margin-top: 72px;
-        }
-
-        .section-heading {
-            margin: 0;
-            font-family: var(--font-display);
-            font-size: var(--text-heading);
-            font-weight: 700;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-            color: var(--ink);
-        }
-
-        .section-sub {
-            margin: 0.55rem 0 0;
-            font-size: var(--text-body);
-            color: var(--ink-secondary);
-            max-width: 56ch;
         }
 
         .pix-layout {
@@ -717,7 +723,7 @@
         }
 
         .segmented-control button[aria-pressed="true"] {
-            background: var(--obsidian);
+            background: var(--emerald-top);
             color: var(--white);
         }
 
@@ -741,21 +747,21 @@
             justify-content: center;
             gap: 0.65rem;
             padding: 0.96rem 1.85rem;
-            border: 1px solid #D48C08;
+            border: 1px solid #C38820;
             border-radius: 6px;
-            background: linear-gradient(135deg, #F2B705 0%, #D48C08 100%);
+            background: linear-gradient(135deg, #F0C45C 0%, #C88C1E 100%);
             color: var(--obsidian);
             font-size: var(--text-body);
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 10px 26px rgba(212, 140, 8, 0.24);
+            box-shadow: 0 10px 26px rgba(200, 140, 30, 0.24);
             transition: transform 180ms var(--ease-out), filter 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
         }
 
         .btn-gold:hover {
             filter: brightness(1.06);
             transform: translateY(-2px);
-            box-shadow: 0 14px 32px rgba(212, 140, 8, 0.34);
+            box-shadow: 0 14px 32px rgba(200, 140, 30, 0.34);
         }
 
         .btn-gold:active { transform: translateY(0); }
@@ -808,93 +814,36 @@
         }
 
         /* =====================================================================
-           4. RODAPÉ EXECUTIVO EM GRAFITE CARBONO
+           5. RODAPÉ EXECUTIVO (ESMERALDA PROFUNDO + OURO)
            ===================================================================== */
         .site-footer {
-            background: var(--obsidian);
+            background: linear-gradient(180deg, #0D3120 0%, #092116 100%);
             color: var(--white);
             padding-block: clamp(3rem, 5.5vw, 4.25rem) 2.25rem;
             text-align: center;
-        }
-
-        .footer-rule {
-            width: 56px;
-            height: 3px;
-            background: var(--gold-bright);
-            margin: 0 auto 1.65rem;
-            border-radius: 2px;
+            border-top: 3px solid var(--gold);
         }
 
         .footer-quote {
             margin: 0 auto;
-            max-width: 48ch;
+            max-width: 46ch;
             font-family: var(--font-display);
             font-size: var(--text-heading);
             font-weight: 600;
-            line-height: 1.32;
-            color: var(--white);
+            line-height: 1.35;
+            color: var(--gold-bright);
         }
 
         .footer-bottom {
             margin-top: 2.25rem;
             padding-top: 1.35rem;
-            border-top: 1px solid var(--border-dark);
-            text-align: center;
+            border-top: 1px solid rgba(252, 228, 156, 0.18);
             font-size: var(--text-sm);
-            color: rgba(255, 255, 255, 0.72);
+            color: rgba(255, 255, 255, 0.74);
         }
 
         /* =====================================================================
-           LIGHTBOX DE TELA CHEIA PARA AMPLIAR A ARTE OFICIAL
-           ===================================================================== */
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            z-index: 90;
-            background: rgba(10, 12, 14, 0.92);
-            backdrop-filter: blur(8px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.25rem;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 200ms var(--ease-out);
-        }
-
-        .lightbox.is-open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .lightbox img {
-            max-height: 90svh;
-            max-width: min(94vw, 680px);
-            width: auto;
-            height: auto;
-            border-radius: 8px;
-            border: 1.5px solid var(--gold-line);
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
-        }
-
-        .lightbox-close {
-            position: fixed;
-            top: 1rem;
-            right: 1rem;
-            width: 42px;
-            height: 42px;
-            border-radius: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            background: rgba(17, 19, 21, 0.85);
-            color: var(--white);
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* =====================================================================
-           TOAST DE FEEDBACK + LINKS SECUNDÁRIOS CLAROS
+           TOAST DE FEEDBACK
            ===================================================================== */
         .toast {
             position: fixed;
@@ -904,7 +853,7 @@
             z-index: 95;
             background: var(--obsidian);
             color: var(--white);
-            border: 1px solid var(--gold-bright);
+            border: 1px solid var(--gold);
             padding: 0.85rem 1.3rem;
             border-radius: 6px;
             box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
@@ -924,28 +873,6 @@
             transform: translate(-50%, 0);
         }
 
-        .text-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            background: none;
-            border: none;
-            padding: 0.2rem 0;
-            color: var(--gold-deep);
-            font-size: var(--text-sm);
-            font-weight: 600;
-            cursor: pointer;
-            border-bottom: 1.5px solid rgba(166, 110, 4, 0.35);
-            transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
-        }
-
-        .text-link:hover,
-        .text-link:focus-visible {
-            color: var(--ink);
-            border-bottom-color: var(--ink);
-            outline: none;
-        }
-
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after {
@@ -956,57 +883,44 @@
     </style>
 </head>
 <body>
-    <!-- Cabeçalho corporativo branco com logotipo oficial horizontal -->
+    <!-- Cabeçalho corporativo branco com o logotipo oficial horizontal -->
     <header id="site-header" class="site-header">
         <div class="container header-inner">
-            <a href="#convite" class="brand-logo-link" aria-label="Branco Peres Agribusiness">
+            <a href="#topo" class="brand-logo-link" aria-label="Branco Peres Agribusiness">
                 <img src="./assets/logo-branco-peres-header.png" alt="Branco Peres Agribusiness" class="brand-logo-img">
             </a>
             <nav class="site-nav" aria-label="Navegação do convite">
-                <a href="#convite" class="nav-hide-sm">Convite</a>
+                <a href="#informacoes" class="nav-hide-sm">Informações</a>
                 <a href="#localizacao">Localização</a>
                 <a href="#pix">Pix</a>
-                <a href="#confirmar" class="nav-hide-sm">Grupo WhatsApp</a>
+                <a href="#confirmar" class="nav-hide-sm">Grupo</a>
             </nav>
         </div>
     </header>
 
-    <main>
-        <!-- 1. PALCO PRINCIPAL: ARTE OFICIAL EM DESTAQUE + CENTRAL DE CONFIRMAÇÃO -->
-        <section id="convite" class="hero-stage" aria-label="Convite oficial">
-            <img src="./assets/bg-safra-ouro.jpg" alt="" class="hero-backdrop-photo" aria-hidden="true">
-            <div class="hero-backdrop-scrim" aria-hidden="true"></div>
+    <main id="topo">
+        <!-- 1. TOPO COM FONTE DOURADA DA ARTE + PANORAMA COMPLETO (CAMINHÃO, COLHEDORA, USINA E PERSONAGEM) -->
+        <section class="hero-section" aria-label="Abertura do convite">
+            <div class="container hero-header-block">
+                <h1 class="hero-title">Confraternização Liderança Logística</h1>
+                <p class="hero-subtitle">
+                    Você é nosso convidado para celebrar as conquistas da safra com boa conversa, churrasco e integração.
+                </p>
+            </div>
 
+            <div class="hero-panorama-wrap">
+                <img src="./assets/hero-logistica-oficial.jpg" alt="Caminhão canavieiro Mercedes-Benz Axor, colhedora de cana, trator New Holland com transbordo, usina ao pôr do sol e personagem brindando com cervejas ao lado da churrasqueira" class="hero-panorama-img">
+            </div>
+        </section>
+
+        <!-- 2. QUADRO ORGANIZADO COM AS INFORMAÇÕES + CONTAGEM + ENTRADA NO GRUPO -->
+        <section id="informacoes" class="info-band" aria-label="Informações do evento">
             <div class="container">
-                <div class="hero-grid">
-                    <!-- Arte Oficial Completa e Clicável -->
-                    <div class="poster-column">
-                        <button type="button" id="open-lightbox-btn" class="poster-frame-btn" aria-label="Ampliar arte oficial do convite">
-                            <img src="./assets/arte-convite-oficial.jpg" alt="Convite Oficial Confraternização Liderança Logística Branco Peres Agribusiness - Dia 30 de janeiro a partir das 11h00 no Zambianqui Eventos em Adamantina" class="poster-img">
-                        </button>
-                        <div class="poster-tools">
-                            <button type="button" id="zoom-poster-link" class="poster-tool-link">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-11v6m-3-3h6"/>
-                                </svg>
-                                <span>Ampliar arte</span>
-                            </button>
-                            <a href="./assets/arte-convite-oficial.jpg" download="convite-lideranca-logistica-bp.jpg" class="poster-tool-link">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"/>
-                                </svg>
-                                <span>Baixar convite (.jpg)</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Central Executiva de Confirmação, Contagem e Agenda -->
-                    <div id="confirmar" class="hero-command" style="scroll-margin-top: 86px;">
+                <div class="info-board">
+                    <div class="board-top">
                         <div>
-                            <h1 class="hero-title">Confraternização Liderança Logística</h1>
-                            <p class="hero-subtitle">
-                                Dia 30 de janeiro, a partir das 11h00. Confirme sua presença entrando diretamente no grupo oficial da confraternização.
-                            </p>
+                            <h2 class="section-heading">Informações do encontro</h2>
+                            <p class="section-sub">Tudo o que você precisa para garantir sua presença no dia 30 de janeiro.</p>
                         </div>
 
                         <div>
@@ -1030,7 +944,32 @@
                             </div>
                             <p id="countdown-done" class="countdown-done">Chegou o grande dia.</p>
                         </div>
+                    </div>
 
+                    <div class="facts-grid">
+                        <div class="fact-item">
+                            <span class="fact-label">Data</span>
+                            <span class="fact-value">30 de janeiro</span>
+                            <span class="fact-sub">Sábado</span>
+                        </div>
+                        <div class="fact-item">
+                            <span class="fact-label">Horário</span>
+                            <span class="fact-value">A partir das 11h00</span>
+                            <span class="fact-sub">Almoço e confraternização</span>
+                        </div>
+                        <div class="fact-item">
+                            <span class="fact-label">Contribuição</span>
+                            <span class="fact-value tabular">R$ 100,00 por pessoa</span>
+                            <span class="fact-sub">Pix para Everton</span>
+                        </div>
+                        <div class="fact-item">
+                            <span class="fact-label">Local</span>
+                            <span class="fact-value">Zambianqui Eventos</span>
+                            <span class="fact-sub">Vista Verde 2 · Adamantina</span>
+                        </div>
+                    </div>
+
+                    <div id="confirmar" class="board-actions" style="scroll-margin-top: 90px;">
                         <div>
                             <a id="whatsapp-group-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1038,27 +977,25 @@
                                 </svg>
                                 <span>Entrar no grupo da Confraternização</span>
                             </a>
-                            <p class="confirm-note">
-                                Ao entrar no grupo, sua presença já fica confirmada e você acompanha todos os avisos.
-                            </p>
+                            <p class="confirm-note">Ao entrar no grupo, sua presença já fica confirmada com a organização.</p>
                         </div>
 
-                        <div class="quick-links-bar">
-                            <button type="button" id="smart-calendar-btn" class="dark-action-link">
+                        <div class="agenda-links">
+                            <button type="button" id="smart-calendar-btn" class="text-link">
                                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/>
                                 </svg>
                                 <span>Adicionar à Agenda</span>
                             </button>
-                            <a id="google-cal-link" href="#" target="_blank" rel="noopener noreferrer" class="dark-action-link">Google Agenda</a>
-                            <button type="button" id="download-ics-btn" class="dark-action-link">iPhone (.ics)</button>
+                            <a id="google-cal-link" href="#" target="_blank" rel="noopener noreferrer" class="text-link">Google Agenda</a>
+                            <button type="button" id="download-ics-btn" class="text-link">iPhone (.ics)</button>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. LOCALIZAÇÃO REAL COM MAPA DO GOOGLE + ROTAS GOOGLE MAPS E WAZE -->
+        <!-- 3. LOCALIZAÇÃO REAL COM MAPA DO GOOGLE + BOTÕES GOOGLE MAPS E WAZE LADO A LADO -->
         <section id="localizacao" class="location-section" aria-label="Localização do evento">
             <div class="container">
                 <div class="location-grid">
@@ -1066,7 +1003,7 @@
                         <div>
                             <h2 class="section-heading">Localização e como chegar</h2>
                             <p class="section-sub">
-                                Abra a rota diretamente no Google Maps ou no Waze para chegar com facilidade ao local da confraternização.
+                                Escolha abaixo seu aplicativo de navegação preferido para traçar a rota direta até o local.
                             </p>
                         </div>
 
@@ -1074,32 +1011,32 @@
                             <h3 class="venue-name">Zambianqui Eventos</h3>
                             <p class="venue-line">Alameda Gildomar Pax Pedroso, 42</p>
                             <p class="venue-line">Vista Verde 2 · Adamantina - SP · CEP 17800-000</p>
-                            <p class="venue-schedule">Sábado, 30 de janeiro · A partir das 11h00</p>
                         </div>
 
-                        <div class="nav-actions-stack">
-                            <a id="maps-link" href="https://maps.app.goo.gl/zWMos1fAtTdSo6hM7?g_st=ac" target="_blank" rel="noopener noreferrer" class="btn-dark">
-                                <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                        <div class="route-buttons-row">
+                            <a id="maps-link" href="https://maps.app.goo.gl/zWMos1fAtTdSo6hM7?g_st=ac" target="_blank" rel="noopener noreferrer" class="btn-maps">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657 13.414 20.9a2 2 0 0 1-2.828 0l-4.243-4.243a8 8 0 1 1 11.314 0z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
                                 </svg>
                                 <span>Abrir no Google Maps</span>
                             </a>
 
-                            <div class="nav-secondary-row">
-                                <a id="waze-link" href="https://waze.com/ul?q=Zambianqui%20Eventos%2C%20Alameda%20Gildomar%20Pax%20Pedroso%2C%2042%2C%20Adamantina%20SP&navigate=yes" target="_blank" rel="noopener noreferrer" class="text-link">
-                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z"/>
-                                    </svg>
-                                    <span>Abrir no Waze</span>
-                                </a>
-                                <button type="button" id="copy-address-btn" class="text-link">
-                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-6 12h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z"/>
-                                    </svg>
-                                    <span>Copiar endereço</span>
-                                </button>
-                            </div>
+                            <a id="waze-link" href="https://waze.com/ul?q=Zambianqui%20Eventos%2C%20Alameda%20Gildomar%20Pax%20Pedroso%2C%2042%2C%20Adamantina%20SP&navigate=yes" target="_blank" rel="noopener noreferrer" class="btn-waze">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z"/>
+                                </svg>
+                                <span>Abrir no Waze</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <button type="button" id="copy-address-btn" class="text-link">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-6 12h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z"/>
+                                </svg>
+                                <span>Copiar endereço completo</span>
+                            </button>
                         </div>
                     </div>
 
@@ -1116,7 +1053,7 @@
             </div>
         </section>
 
-        <!-- 3. PAGAMENTO VIA PIX COPIA E COLA (TRAVADO EM R$ 100,00) + QR CODE -->
+        <!-- 4. PAGAMENTO VIA PIX COPIA E COLA (TRAVADO EM R$ 100,00) + QR CODE -->
         <section id="pix" class="pix-section" aria-label="Pagamento via Pix">
             <div class="container">
                 <h2 class="section-heading">Pagamento via Pix</h2>
@@ -1167,33 +1104,21 @@
         </section>
     </main>
 
-    <!-- 4. RODAPÉ EXECUTIVO -->
+    <!-- 5. RODAPÉ EXECUTIVO -->
     <footer class="site-footer">
         <div class="container">
-            <div class="footer-rule" aria-hidden="true"></div>
             <blockquote class="footer-quote">
                 “Do campo à usina, cada safra vencida é fruto de uma liderança forte e unida.”
             </blockquote>
-
             <div class="footer-bottom">
-                <span>Branco Peres Agribusiness · Confraternização Liderança Logística</span>
+                Branco Peres Agribusiness · Confraternização Liderança Logística
             </div>
         </div>
     </footer>
 
-    <!-- Lightbox de tela cheia para ampliar a arte oficial -->
-    <div id="poster-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Arte oficial em tela cheia" aria-hidden="true">
-        <button type="button" id="close-lightbox-btn" class="lightbox-close" aria-label="Fechar visualização">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
-            </svg>
-        </button>
-        <img src="./assets/arte-convite-oficial.jpg" alt="Arte oficial Confraternização Liderança Logística">
-    </div>
-
     <!-- Toast -->
     <div id="toast" class="toast" role="status" aria-live="polite">
-        <svg width="17" height="17" fill="none" stroke="#F2B705" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+        <svg width="17" height="17" fill="none" stroke="#FCE49C" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
         </svg>
         <span id="toast-message">Concluído.</span>
@@ -1210,7 +1135,7 @@
             nomeRecebedor: "Everton",
             cidadeRecebedor: "Adamantina",
             valorPix: 100.00,
-            localNome: "Zambianqui Eventos, Alameda Gildomar Pax Pedroso, 42 - Vista Verde 2, Adamantina",
+            localNome: "Zambianqui Eventos, Alameda Gildomar Pax Pedroso, 42 - Vista Verde 2, Adamantina - SP, 17800-000",
             localMapsUrl: "https://maps.app.goo.gl/zWMos1fAtTdSo6hM7?g_st=ac",
             dataAlvoISO: "2027-01-30T11:00:00-03:00",
             dataFimISO: "2027-01-30T19:00:00-03:00"
@@ -1219,9 +1144,6 @@
 
         let pixMode = "brcode";
 
-        /* =====================================================================
-           BR CODE PIX (EMVCo + CRC16-CCITT) E QR CODE ISO 18004 PURO
-           ===================================================================== */
         function sanitizeAscii(text, maxLen) {
             return String(text || "")
                 .normalize("NFD")
@@ -1539,15 +1461,12 @@
                 const n = mat.length, quiet = 2, dim = n + quiet * 2;
                 let d = "";
                 for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (mat[r][c]) d += `M${c + quiet},${r + quiet}h1v1h-1z`;
-                return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges"><rect width="${dim}" height="${dim}" fill="#FFFFFF"/><path d="${d}" fill="#111315"/></svg>`;
+                return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges"><rect width="${dim}" height="${dim}" fill="#FFFFFF"/><path d="${d}" fill="#111613"/></svg>`;
             }
 
             return { encode, toSVG };
         })();
 
-        /* =====================================================================
-           UTILITÁRIOS E INTERFACE
-           ===================================================================== */
         const formatCurrency = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
         let toastTimer;
@@ -1712,22 +1631,10 @@
             }
         }
 
-        function setupLightbox() {
-            const lb = document.getElementById("poster-lightbox");
-            const open = () => { lb.classList.add("is-open"); lb.setAttribute("aria-hidden", "false"); };
-            const close = () => { lb.classList.remove("is-open"); lb.setAttribute("aria-hidden", "true"); };
-            document.getElementById("open-lightbox-btn").addEventListener("click", open);
-            document.getElementById("zoom-poster-link").addEventListener("click", open);
-            document.getElementById("close-lightbox-btn").addEventListener("click", close);
-            lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
-            document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-        }
-
         document.addEventListener("DOMContentLoaded", () => {
             applyUrlParams();
             renderConfigToUI();
             startCountdown();
-            setupLightbox();
 
             const header = document.getElementById("site-header");
             const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 18);
