@@ -12,17 +12,17 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://rafae-dev2.github.io/convite-lideranca-bp/">
     <meta property="og:title" content="Confraternização Liderança Logística · Branco Peres Agribusiness">
-    <meta property="og:description" content="Sábado, 30/01/2027, a partir das 11h00. Confirme sua presença, salve na agenda e entre no grupo oficial.">
-    <meta property="og:image" content="https://rafae-dev2.github.io/convite-lideranca-bp/assets/og-convite.jpg">
-    <meta property="og:image:secure_url" content="https://rafae-dev2.github.io/convite-lideranca-bp/assets/og-convite.jpg">
+    <meta property="og:description" content="Dia 30/01 a partir das 11h00 · Zambianqui Eventos, Adamantina. Confirme sua presença, salve na agenda e entre no grupo oficial.">
+    <meta property="og:image" content="https://rafae-dev2.github.io/convite-lideranca-bp/assets/og-convite-arte.jpg">
+    <meta property="og:image:secure_url" content="https://rafae-dev2.github.io/convite-lideranca-bp/assets/og-convite-arte.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Convite Oficial da Confraternização Liderança Logística da Branco Peres Agribusiness">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Confraternização Liderança Logística · Branco Peres Agribusiness">
-    <meta name="twitter:description" content="Sábado, 30/01/2027, a partir das 11h00. Confirme sua presença e entre no grupo oficial.">
-    <meta name="twitter:image" content="https://rafae-dev2.github.io/convite-lideranca-bp/assets/og-convite.jpg">
+    <meta name="twitter:description" content="Dia 30/01 a partir das 11h00 · Zambianqui Eventos, Adamantina. Confirme sua presença e entre no grupo oficial.">
+    <meta name="twitter:image" content="https://rafae-dev2.github.io/convite-lideranca-bp/assets/og-convite-arte.jpg">
     <meta name="theme-color" content="#FFFFFF">
     <link rel="icon" type="image/png" href="./assets/logo-branco-peres.png">
 
@@ -1080,9 +1080,9 @@
                     </div>
                     <div class="fact-item">
                         <span class="fact-label">Local</span>
-                        <span id="info-location" class="fact-value">A definir (chácara ou espaço)</span>
+                        <span id="info-location" class="fact-value">Zambianqui Eventos · Alameda Gildomar Pax Pedroso, 42 - Vista Verde 2, Adamantina</span>
                         <div class="inline-actions" style="margin-top: 0.15rem;">
-                            <a id="maps-link" href="#" target="_blank" rel="noopener noreferrer" class="text-link">Google Maps</a>
+                            <a id="maps-link" href="https://maps.app.goo.gl/zWMos1fAtTdSo6hM7?g_st=ac" target="_blank" rel="noopener noreferrer" class="text-link">Google Maps</a>
                             <a id="waze-link" href="#" target="_blank" rel="noopener noreferrer" class="text-link">Waze</a>
                         </div>
                     </div>
@@ -1278,12 +1278,12 @@
         /* CONFIG_START */
         const CONFIG = {
             whatsappGrupoUrl: "https://chat.whatsapp.com/INSERIR-LINK-DO-GRUPO",
-            chavePix: "[INSERIR CHAVE PIX DO EVERTON]",
+            chavePix: "226.933.558-93",
             nomeRecebedor: "Everton",
-            cidadeRecebedor: "Osvaldo Cruz",
+            cidadeRecebedor: "Adamantina",
             valorPix: 100.00,
-            localNome: "A definir (chácara ou espaço)",
-            localMapsUrl: "https://maps.google.com/?q=Osvaldo+Cruz+SP",
+            localNome: "Zambianqui Eventos, Alameda Gildomar Pax Pedroso, 42 - Vista Verde 2, Adamantina",
+            localMapsUrl: "https://maps.app.goo.gl/zWMos1fAtTdSo6hM7?g_st=ac",
             dataAlvoISO: "2027-01-30T11:00:00-03:00",
             dataFimISO: "2027-01-30T19:00:00-03:00",
             dataExtenso: "30 de janeiro de 2027",
@@ -1303,6 +1303,15 @@
                 .replace(/[^A-Za-z0-9 .,-]/g, "")
                 .trim()
                 .slice(0, maxLen);
+        }
+
+        function normalizePixKeyForEmv(chave) {
+            const raw = String(chave || "").trim();
+            // CPF formatado (000.000.000-00) ou CNPJ formatado -> somente dígitos (regra BACEN)
+            if (/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(raw) || /^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/.test(raw)) {
+                return raw.replace(/\D/g, "");
+            }
+            return raw;
         }
 
         function emvField(id, value) {
@@ -1331,10 +1340,10 @@
         }
 
         function buildPixBrCode() {
-            const chave = String(CONFIG.chavePix || "").trim();
+            const chave = normalizePixKeyForEmv(CONFIG.chavePix);
             if (!isChavePixReal(chave)) return "";
             const nome = sanitizeAscii(CONFIG.nomeRecebedor || "EVERTON", 25).toUpperCase() || "EVERTON";
-            const cidade = sanitizeAscii(CONFIG.cidadeRecebedor || "OSVALDO CRUZ", 15).toUpperCase() || "OSVALDO CRUZ";
+            const cidade = sanitizeAscii(CONFIG.cidadeRecebedor || "ADAMANTINA", 15).toUpperCase() || "ADAMANTINA";
             const valor = Number(CONFIG.valorPix || 0);
 
             const merchantAccount = emvField("00", "br.gov.bcb.pix") + emvField("01", chave);
