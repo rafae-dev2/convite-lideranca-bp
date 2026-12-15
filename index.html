@@ -697,6 +697,68 @@
             color: var(--ink);
         }
 
+        .pix-tier-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .pix-tier-btn {
+            appearance: none;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.15rem;
+            padding: 0.8rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface);
+            color: var(--ink);
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), transform 180ms var(--ease-out);
+        }
+
+        .pix-tier-btn:hover {
+            border-color: var(--gold);
+            transform: translateY(-1px);
+        }
+
+        .pix-tier-btn:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        .pix-tier-label {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--ink-secondary);
+        }
+
+        .pix-tier-price {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--gold-deep);
+            font-variant-numeric: lining-nums tabular-nums;
+        }
+
+        .pix-tier-btn[aria-pressed="true"] {
+            background: linear-gradient(135deg, var(--emerald-top) 0%, var(--emerald-mid) 100%);
+            border-color: var(--gold);
+            color: var(--white);
+            box-shadow: 0 10px 22px rgba(12, 46, 30, 0.18);
+        }
+
+        .pix-tier-btn[aria-pressed="true"] .pix-tier-label {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .pix-tier-btn[aria-pressed="true"] .pix-tier-price {
+            color: var(--gold-bright);
+        }
+
         .segmented-control {
             display: inline-grid;
             grid-template-columns: 1fr 1fr;
@@ -954,7 +1016,7 @@
                         </div>
                         <div class="fact-item">
                             <span class="fact-label">Contribuição</span>
-                            <span class="fact-value tabular">R$ 100,00 por pessoa</span>
+                            <span class="fact-value tabular">Homem R$ 100,00 · Mulher R$ 50,00</span>
                             <span class="fact-sub">Pix para Everton</span>
                         </div>
                         <div class="fact-item">
@@ -1048,19 +1110,30 @@
             </div>
         </section>
 
-        <!-- 4. PAGAMENTO VIA PIX COPIA E COLA (TRAVADO EM R$ 100,00) + QR CODE -->
+        <!-- 4. PAGAMENTO VIA PIX COPIA E COLA (HOMEM R$ 100,00 · MULHER R$ 50,00) + QR CODE -->
         <section id="pix" class="pix-section" aria-label="Pagamento via Pix">
             <div class="container">
                 <h2 class="section-heading">Pagamento via Pix</h2>
                 <p class="section-sub">
-                    Pix Copia e Cola já preenchido com R$ 100,00 para o Everton. Basta colar no aplicativo do banco, confirmar e enviar o comprovante no grupo.
+                    Selecione o valor abaixo (Homem R$ 100,00 · Mulher R$ 50,00). O Pix Copia e Cola e o QR Code já saem preenchidos para o Everton — basta confirmar no banco e enviar o comprovante no grupo.
                 </p>
 
                 <div class="pix-layout">
                     <div>
+                        <div class="pix-tier-group" role="group" aria-label="Selecionar valor da contribuição">
+                            <button type="button" id="pix-tier-padrao" class="pix-tier-btn" aria-pressed="true">
+                                <span class="pix-tier-label">Homem</span>
+                                <span id="pix-tier-padrao-price" class="pix-tier-price">R$ 100,00</span>
+                            </button>
+                            <button type="button" id="pix-tier-mulher" class="pix-tier-btn" aria-pressed="false">
+                                <span class="pix-tier-label">Mulher</span>
+                                <span id="pix-tier-mulher-price" class="pix-tier-price">R$ 50,00</span>
+                            </button>
+                        </div>
+
                         <div class="pix-metrics">
                             <div>
-                                <span class="metric-label">Valor por pessoa</span>
+                                <span class="metric-label">Valor selecionado</span>
                                 <span id="pix-amount-display" class="pix-amount">R$ 100,00</span>
                             </div>
                             <div>
@@ -1130,6 +1203,7 @@
             nomeRecebedor: "Everton",
             cidadeRecebedor: "Adamantina",
             valorPix: 100.00,
+            valorPixMulher: 50.00,
             localNome: "Zambianqui Eventos, Alameda Gildomar Pax Pedroso, 42 - Vista Verde 2, Adamantina - SP, 17800-000",
             localMapsUrl: "https://maps.app.goo.gl/zWMos1fAtTdSo6hM7?g_st=ac",
             dataAlvoISO: "2027-01-30T11:00:00-03:00",
@@ -1138,6 +1212,11 @@
         /* CONFIG_END */
 
         let pixMode = "brcode";
+        let pixTier = "padrao";
+
+        function getSelectedPixAmount() {
+            return pixTier === "mulher" ? Number(CONFIG.valorPixMulher || 50) : Number(CONFIG.valorPix || 100);
+        }
 
         function sanitizeAscii(text, maxLen) {
             return String(text || "")
@@ -1186,7 +1265,7 @@
             if (!isChavePixReal(chave)) return "";
             const nome = sanitizeAscii(CONFIG.nomeRecebedor || "EVERTON", 25).toUpperCase() || "EVERTON";
             const cidade = sanitizeAscii(CONFIG.cidadeRecebedor || "ADAMANTINA", 15).toUpperCase() || "ADAMANTINA";
-            const valor = Number(CONFIG.valorPix || 0);
+            const valor = getSelectedPixAmount();
 
             const merchantAccount = emvField("00", "br.gov.bcb.pix") + emvField("01", chave);
             let payload =
@@ -1508,11 +1587,11 @@
         }
 
         function renderConfigToUI() {
-            const price = formatCurrency(CONFIG.valorPix);
             document.getElementById("maps-link").href = CONFIG.localMapsUrl;
             document.getElementById("waze-link").href = `https://waze.com/ul?q=${encodeURIComponent(CONFIG.localNome)}&navigate=yes`;
 
-            document.getElementById("pix-amount-display").textContent = price;
+            document.getElementById("pix-tier-padrao-price").textContent = formatCurrency(CONFIG.valorPix);
+            document.getElementById("pix-tier-mulher-price").textContent = formatCurrency(CONFIG.valorPixMulher);
             document.getElementById("pix-receiver-display").textContent = `${CONFIG.nomeRecebedor} · CPF ${CONFIG.chavePix}`;
             document.getElementById("whatsapp-group-btn").href = CONFIG.whatsappGrupoUrl;
 
@@ -1532,6 +1611,7 @@
         }
 
         function renderPix() {
+            const amount = getSelectedPixAmount();
             const real = isChavePixReal(CONFIG.chavePix);
             const br = buildPixBrCode();
             const box = document.getElementById("pix-code-readout");
@@ -1539,6 +1619,9 @@
             const qrEl = document.getElementById("qr-container");
             const qrCap = document.getElementById("qr-caption");
 
+            document.getElementById("pix-amount-display").textContent = formatCurrency(amount);
+            document.getElementById("pix-tier-padrao").setAttribute("aria-pressed", String(pixTier === "padrao"));
+            document.getElementById("pix-tier-mulher").setAttribute("aria-pressed", String(pixTier === "mulher"));
             document.getElementById("pix-mode-key").setAttribute("aria-pressed", String(pixMode === "key"));
             document.getElementById("pix-mode-brcode").setAttribute("aria-pressed", String(pixMode === "brcode"));
 
@@ -1554,7 +1637,7 @@
                 const svg = QR.toSVG(br);
                 if (svg) {
                     qrEl.innerHTML = svg;
-                    qrCap.textContent = `Escaneie no app do banco · ${formatCurrency(CONFIG.valorPix)} para ${CONFIG.nomeRecebedor}`;
+                    qrCap.textContent = `Escaneie no app do banco · ${formatCurrency(amount)} para ${CONFIG.nomeRecebedor}`;
                 }
             }
         }
@@ -1642,6 +1725,15 @@
             document.getElementById("copy-address-btn").addEventListener("click", async () => {
                 const ok = await copyTextSafe(CONFIG.localNome);
                 showToast(ok ? "Endereço copiado para a área de transferência." : "Não foi possível copiar o endereço.");
+            });
+
+            document.getElementById("pix-tier-padrao").addEventListener("click", () => {
+                pixTier = "padrao";
+                renderPix();
+            });
+            document.getElementById("pix-tier-mulher").addEventListener("click", () => {
+                pixTier = "mulher";
+                renderPix();
             });
 
             document.getElementById("pix-mode-key").addEventListener("click", () => {
