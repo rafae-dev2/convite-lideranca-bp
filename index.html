@@ -5,15 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Confraternização Liderança Logística | Branco Peres Agribusiness</title>
 
-    <!-- Prévia robusta ao compartilhar o link no WhatsApp -->
+    <!-- Prévia robusta (card visual clicável) ao compartilhar o link no WhatsApp -->
     <meta name="description" content="Sábado, 30 de janeiro de 2027, a partir das 11h00. Confirme sua presença entrando no grupo oficial da Confraternização Liderança Logística.">
-    <meta property="og:title" content="Confraternização Liderança Logística · Branco Peres Agribusiness">
-    <meta property="og:description" content="Sábado, 30/01/2027, a partir das 11h00. Confirme sua presença e entre no grupo oficial do encontro.">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Branco Peres Agribusiness">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rafae-dev2.github.io/convite-lideranca-bp/">
+    <meta property="og:title" content="Confraternização Liderança Logística · Branco Peres Agribusiness">
+    <meta property="og:description" content="Sábado, 30/01/2027, a partir das 11h00. Confirme sua presença, salve na agenda e entre no grupo oficial.">
     <meta property="og:image" content="https://rafae-dev2.github.io/convite-lideranca-bp/assets/og-convite.jpg">
+    <meta property="og:image:secure_url" content="https://rafae-dev2.github.io/convite-lideranca-bp/assets/og-convite.jpg">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Convite Oficial da Confraternização Liderança Logística da Branco Peres Agribusiness">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Confraternização Liderança Logística · Branco Peres Agribusiness">
+    <meta name="twitter:description" content="Sábado, 30/01/2027, a partir das 11h00. Confirme sua presença e entre no grupo oficial.">
+    <meta name="twitter:image" content="https://rafae-dev2.github.io/convite-lideranca-bp/assets/og-convite.jpg">
     <meta name="theme-color" content="#FFFFFF">
     <link rel="icon" type="image/png" href="./assets/logo-branco-peres.png">
 
@@ -337,6 +346,33 @@
         .btn-whatsapp:focus-visible {
             outline: 2px solid #22C55E;
             outline-offset: 3px;
+        }
+
+        .btn-outline-dark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.62rem 1.15rem;
+            border: 1.5px solid var(--obsidian);
+            border-radius: 6px;
+            background: var(--white);
+            color: var(--obsidian);
+            font-size: var(--text-sm);
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--obsidian);
+            color: var(--white);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-dark:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
         }
 
         .text-link {
@@ -991,9 +1027,15 @@
                 <div class="countdown-row">
                     <div class="countdown-title-wrap">
                         <h2 class="section-heading">Informações do encontro</h2>
-                        <div class="inline-actions">
-                            <a id="google-cal-link" href="#" target="_blank" rel="noopener noreferrer" class="text-link">Adicionar ao Google Agenda</a>
-                            <button type="button" id="download-ics-btn" class="text-link">Salvar no calendário (.ics)</button>
+                        <div class="inline-actions" style="align-items: center;">
+                            <button type="button" id="smart-calendar-btn" class="btn-outline-dark">
+                                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/>
+                                </svg>
+                                <span>Adicionar à Agenda</span>
+                            </button>
+                            <a id="google-cal-link" href="#" target="_blank" rel="noopener noreferrer" class="text-link">Google Agenda</a>
+                            <button type="button" id="download-ics-btn" class="text-link">iPhone (.ics)</button>
                         </div>
                     </div>
 
@@ -1060,7 +1102,7 @@
                         <div>
                             <h2 class="section-heading">Pagamento via Pix</h2>
                             <p class="panel-desc">
-                                Garanta sua participação e compartilhe o comprovante diretamente no grupo oficial.
+                                Código Pix Copia e Cola já preenchido com R$ 100,00. Basta colar no app do banco e confirmar.
                             </p>
                         </div>
 
@@ -1068,7 +1110,7 @@
                             <div>
                                 <div class="pix-metrics">
                                     <div>
-                                        <span class="fact-label">Valor</span>
+                                        <span class="fact-label">Valor travado</span>
                                         <span id="pix-amount-display" class="pix-amount">R$ 100,00</span>
                                     </div>
                                     <div>
@@ -1078,8 +1120,8 @@
                                 </div>
 
                                 <div class="segmented-control" role="group" aria-label="Formato do Pix">
-                                    <button type="button" id="pix-mode-key" aria-pressed="true">Chave Pix</button>
-                                    <button type="button" id="pix-mode-brcode" aria-pressed="false">Copia e Cola</button>
+                                    <button type="button" id="pix-mode-brcode" aria-pressed="true">Pix Copia e Cola</button>
+                                    <button type="button" id="pix-mode-key" aria-pressed="false">Chave Pix</button>
                                 </div>
 
                                 <div id="pix-code-readout" class="pix-key-box" aria-live="polite">
@@ -1091,7 +1133,7 @@
                                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-6 12h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z"/>
                                         </svg>
-                                        <span id="copy-pix-label">Copiar chave Pix</span>
+                                        <span id="copy-pix-label">Copiar Pix Copia e Cola</span>
                                     </button>
                                 </div>
                             </div>
@@ -1249,7 +1291,7 @@
         };
         /* CONFIG_END */
 
-        let pixMode = "key";
+        let pixMode = "brcode";
 
         /* =====================================================================
            BR CODE PIX (EMVCo + CRC16-CCITT) E QR CODE ISO 18004 PURO
@@ -1721,6 +1763,11 @@
                 "SUMMARY:Confraternização Liderança Logística · Branco Peres",
                 `LOCATION:${CONFIG.localNome}`,
                 "DESCRIPTION:Confraternização Liderança Logística · Branco Peres Agribusiness.",
+                "BEGIN:VALARM",
+                "TRIGGER:-PT2H",
+                "ACTION:DISPLAY",
+                "DESCRIPTION:Lembrete: Confraternização Liderança Logística às 11h00",
+                "END:VALARM",
                 "END:VEVENT",
                 "END:VCALENDAR"
             ].join("\r\n");
@@ -1733,7 +1780,18 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast("Lembrete de calendário (.ics) salvo.");
+            showToast("Evento salvo no calendário (.ics) com lembrete automático.");
+        }
+
+        function handleSmartCalendar() {
+            const ua = navigator.userAgent || "";
+            const isAppleMobile = /iPhone|iPad|iPod/i.test(ua);
+            if (isAppleMobile) {
+                downloadICS();
+            } else {
+                const gUrl = document.getElementById("google-cal-link").href;
+                window.open(gUrl, "_blank", "noopener,noreferrer");
+            }
         }
 
         function setupOrganizerDrawer() {
@@ -1833,6 +1891,7 @@
             window.addEventListener("scroll", onScroll, { passive: true });
             onScroll();
 
+            document.getElementById("smart-calendar-btn").addEventListener("click", handleSmartCalendar);
             document.getElementById("download-ics-btn").addEventListener("click", downloadICS);
 
             document.getElementById("pix-mode-key").addEventListener("click", () => {
