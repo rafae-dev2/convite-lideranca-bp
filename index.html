@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confraternização Liderança e Supervisão | Branco Peres Agribusiness</title>
+
+    <!-- Prévia elegante ao compartilhar o link no WhatsApp -->
+    <meta name="description" content="Liderança Logística convida supervisores e lideranças · Sábado, 30/01/2027, a partir das 11h00.">
+    <meta property="og:title" content="Confraternização Liderança e Supervisão · Branco Peres">
+    <meta property="og:description" content="Sábado, 30/01/2027, a partir das 11h00. Confirme sua presença e gere seu cartão nominal.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://rafae-dev2.github.io/convite-lideranca-bp/assets/og-convite.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#F7F4ED">
+    <link rel="icon" type="image/png" href="./assets/logo-branco-peres.png">
+
+    <!-- 2 famílias tipográficas editoriais: Cormorant Garamond + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           PALETA OURO DA SAFRA: MARFIM SOLAR, OURO QUEIMADO E GRAFITE QUENTE
+           (Zero verde escuro pesado · Fotos de cana e soja nos fundos)
+           ===================================================================== */
+        :root {
+            --paper: #F7F4ED;
+            --paper-pure: #FFFEFA;
+            --paper-glass: rgba(255, 253, 248, 0.84);
+            --paper-glass-strong: rgba(255, 253, 248, 0.93);
+            --stone-tint: #EFEAE0;
+
+            --ink: #1C1A17;
+            --ink-soft: #4F4A41;
+            --ink-muted: #6C655A;
+
+            --gold: #B88020;
+            --gold-bright: #D69D34;
+            --gold-deep: #8C5E10;
+            --gold-line: rgba(184, 128, 32, 0.28);
+            --gold-line-strong: rgba(184, 128, 32, 0.56);
+
+            --whatsapp: #15803D;
+            --whatsapp-dark: #116631;
+            --warn: #B45309;
+
+            --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+            /* 3 escalas no corpo abaixo do hero */
+            --text-heading: clamp(1.75rem, 3.2vw, 2.35rem);
+            --text-body: 1rem;
+            --text-sm: 0.875rem;
+
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --container: 1060px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--paper);
+            color: var(--ink);
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            font-size: var(--text-body);
+            line-height: 1.55;
+            color: var(--ink);
+            background-color: var(--paper);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font-family: inherit;
+            font-size: var(--text-body);
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container);
+            margin-inline: auto;
+            padding-inline: clamp(1.2rem, 4vw, 2.25rem);
+        }
+
+        .tabular {
+            font-variant-numeric: lining-nums tabular-nums;
+        }
+
+        /* =====================================================================
+           HEADER EM LINHA ÚNICA (TRANSPARENTE SOBRE O CÉU -> MARFIM FOSCO)
+           ===================================================================== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            padding-block: 0.95rem;
+            background: linear-gradient(to bottom, rgba(247, 244, 237, 0.88), rgba(247, 244, 237, 0));
+            border-bottom: 1px solid transparent;
+            transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), padding 220ms var(--ease-out);
+        }
+
+        .site-header.is-scrolled {
+            padding-block: 0.72rem;
+            background: rgba(247, 244, 237, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom-color: var(--gold-line);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand-lockup {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            flex-shrink: 0;
+            filter: drop-shadow(0 2px 6px rgba(28, 26, 23, 0.16));
+        }
+
+        .brand-wordmark {
+            font-family: var(--font-display);
+            font-size: 1.32rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            line-height: 1.1;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            gap: clamp(1rem, 2.5vw, 2rem);
+        }
+
+        .site-nav a {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--ink);
+            white-space: nowrap;
+            padding-block: 0.2rem;
+            position: relative;
+            transition: color 180ms var(--ease-out);
+        }
+
+        .site-nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1.5px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 200ms var(--ease-out);
+        }
+
+        .site-nav a:hover,
+        .site-nav a:focus-visible {
+            color: var(--gold-deep);
+            outline: none;
+        }
+
+        .site-nav a:hover::after,
+        .site-nav a:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        @media (max-width: 680px) {
+            .brand-wordmark { font-size: 1.12rem; }
+            .brand-suffix { display: none; }
+            .brand-logo { width: 32px; height: 32px; }
+            .site-nav { gap: 1rem; }
+            .site-nav a.nav-hide-sm { display: none; }
+        }
+
+        /* =====================================================================
+           1. HERO FULL-BLEED SOLAR: LAVOURAS DE CANA & SOJA AO ENTARDECER
+           ===================================================================== */
+        .hero {
+            position: relative;
+            min-height: 92svh;
+            min-height: 600px;
+            display: flex;
+            align-items: flex-end;
+            padding-top: 6rem;
+            padding-bottom: clamp(3rem, 7vh, 5rem);
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 44%;
+        }
+
+        /* Véu solar de marfim que preserva o campo luminoso acima e dá leitura impecável na base */
+        .hero-veil {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(to top,
+                    #F7F4ED 0%,
+                    rgba(247, 244, 237, 0.94) 24%,
+                    rgba(247, 244, 237, 0.56) 46%,
+                    rgba(247, 244, 237, 0.08) 72%,
+                    rgba(247, 244, 237, 0.34) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+        }
+
+        .hero-greeting {
+            margin: 0 0 0.55rem;
+            font-size: var(--text-body);
+            font-weight: 600;
+            color: var(--gold-deep);
+        }
+
+        .hero-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: clamp(2.9rem, 6.8vw, 5.2rem);
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+        }
+
+        .hero-subtitle {
+            margin: 1.15rem 0 0;
+            font-size: var(--text-body);
+            font-weight: 500;
+            color: var(--ink-soft);
+            max-width: 52ch;
+        }
+
+        .hero-cta-wrap {
+            margin-top: 1.75rem;
+        }
+
+        /* =====================================================================
+           BOTÕES E LINKS INTERATIVOS
+           ===================================================================== */
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.92rem 1.85rem;
+            border: 1px solid var(--gold-deep);
+            border-radius: 4px;
+            background: linear-gradient(135deg, #CFA03B 0%, #AC7418 100%);
+            color: #FFFEFA;
+            font-size: var(--text-body);
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(140, 94, 16, 0.24);
+            transition: transform 180ms var(--ease-out), filter 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(140, 94, 16, 0.32);
+        }
+
+        .btn-gold:active { transform: translateY(0); }
+
+        .btn-gold:focus-visible {
+            outline: 2px solid var(--gold-deep);
+            outline-offset: 3px;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            width: 100%;
+            padding: 0.95rem 1.65rem;
+            border: 1px solid var(--whatsapp-dark);
+            border-radius: 4px;
+            background: linear-gradient(135deg, #199449 0%, #137338 100%);
+            color: #FFFFFF;
+            font-size: var(--text-body);
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(19, 115, 56, 0.22);
+            transition: transform 180ms var(--ease-out), filter 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+        }
+
+        .btn-whatsapp:hover {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(19, 115, 56, 0.3);
+        }
+
+        .btn-whatsapp:active { transform: translateY(0); }
+
+        .btn-whatsapp:focus-visible {
+            outline: 2px solid var(--whatsapp);
+            outline-offset: 3px;
+        }
+
+        .text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            background: none;
+            border: none;
+            padding: 0.2rem 0;
+            color: var(--gold-deep);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(140, 94, 16, 0.35);
+            transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+        }
+
+        .text-link:hover,
+        .text-link:focus-visible {
+            color: var(--ink);
+            border-bottom-color: var(--ink);
+            outline: none;
+        }
+
+        /* =====================================================================
+           FAIXAS DE FUNDO COM FOTOS DE CANA E SOJA (IMAGEM COMO FUNDO)
+           ===================================================================== */
+        .section {
+            padding-block: clamp(3rem, 6vw, 4.75rem);
+            position: relative;
+            scroll-margin-top: 74px;
+        }
+
+        .section-heading {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: var(--text-heading);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .bg-band {
+            position: relative;
+            isolation: isolate;
+            border-top: 1px solid var(--gold-line);
+            overflow: hidden;
+        }
+
+        .bg-band-photo {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* Véu luminoso que deixa a textura da cana e da soja visível no fundo sem poluir a leitura */
+        .bg-band-veil-cana {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(135deg,
+                    rgba(247, 244, 237, 0.90) 0%,
+                    rgba(247, 244, 237, 0.78) 52%,
+                    rgba(242, 237, 226, 0.88) 100%);
+        }
+
+        .bg-band-veil-soja {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(145deg,
+                    rgba(250, 246, 238, 0.91) 0%,
+                    rgba(247, 241, 229, 0.80) 55%,
+                    rgba(247, 244, 237, 0.92) 100%);
+        }
+
+        .frosted-stage {
+            background: var(--paper-glass-strong);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--gold-line);
+            padding: clamp(1.5rem, 3.5vw, 2.5rem);
+            box-shadow: 0 22px 54px rgba(28, 26, 23, 0.08);
+        }
+
+        /* =====================================================================
+           2. CONTAGEM + DADOS ESSENCIAIS + SETORES (DIRETO AO PONTO)
+           ===================================================================== */
+        .essentials-band {
+            background: var(--paper);
+            border-top: 1px solid var(--gold-line);
+        }
+
+        .countdown-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem 2.5rem;
+            padding-bottom: 2.25rem;
+            border-bottom: 1px solid var(--gold-line);
+        }
+
+        .countdown-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .inline-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(70px, 102px));
+        }
+
+        .countdown-unit {
+            padding-inline: clamp(0.6rem, 1.6vw, 1.15rem);
+            border-left: 1px solid var(--gold-line);
+        }
+
+        .countdown-unit:first-child {
+            padding-left: 0;
+            border-left: none;
+        }
+
+        .countdown-num {
+            display: block;
+            font-family: var(--font-display);
+            font-size: var(--text-heading);
+            font-weight: 700;
+            line-height: 1;
+            color: var(--gold-deep);
+            font-variant-numeric: lining-nums tabular-nums;
+        }
+
+        .countdown-lbl {
+            display: block;
+            margin-top: 0.35rem;
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+        }
+
+        .countdown-done {
+            display: none;
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: var(--text-heading);
+            font-weight: 700;
+            color: var(--gold-deep);
+        }
+
+        /* Grade limpa de informações essenciais (4 itens diretos, sem texto sobrando) */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.5rem;
+            padding-block: 2.25rem;
+            border-bottom: 1px solid var(--gold-line);
+        }
+
+        .fact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .fact-label {
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        .fact-value {
+            font-size: var(--text-body);
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .fact-sub {
+            font-size: var(--text-sm);
+            color: var(--ink-soft);
+        }
+
+        /* Seletor limpo dos setores convidados (interativo -> seleciona no RSVP) */
+        .sectors-strip {
+            padding-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem 2rem;
+        }
+
+        .sectors-strip-label {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--ink-muted);
+        }
+
+        .sector-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem 1.65rem;
+        }
+
+        .sector-tab {
+            appearance: none;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 0.4rem 0;
+            color: var(--ink-soft);
+            font-size: var(--text-body);
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+        }
+
+        .sector-tab:hover {
+            color: var(--ink);
+        }
+
+        .sector-tab[aria-selected="true"] {
+            color: var(--gold-deep);
+            border-bottom-color: var(--gold);
+            font-weight: 700;
+        }
+
+        @media (max-width: 860px) {
+            .facts-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .countdown-grid {
+                width: 100%;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 520px) {
+            .facts-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+        }
+
+        /* =====================================================================
+           3. PIX (SOBRE FUNDO FULL-BLEED DE CANA-DE-AÇÚCAR AO ENTARDECER)
+           ===================================================================== */
+        .pix-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+            gap: clamp(1.75rem, 4vw, 3.5rem);
+            align-items: center;
+            margin-top: 1.75rem;
+        }
+
+        .pix-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding-block: 1.1rem;
+            border-top: 1px solid var(--gold-line);
+            border-bottom: 1px solid var(--gold-line);
+        }
+
+        .pix-amount {
+            display: block;
+            font-family: var(--font-display);
+            font-size: var(--text-heading);
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--gold-deep);
+            font-variant-numeric: lining-nums tabular-nums;
+        }
+
+        .pix-name {
+            display: block;
+            margin-top: 0.25rem;
+            font-size: var(--text-body);
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .segmented-control {
+            display: inline-grid;
+            grid-template-columns: 1fr 1fr;
+            margin-top: 1.35rem;
+            border: 1px solid var(--gold-line-strong);
+            border-radius: 4px;
+            overflow: hidden;
+            background: var(--paper);
+        }
+
+        .segmented-control button {
+            appearance: none;
+            border: none;
+            background: transparent;
+            color: var(--ink-soft);
+            padding: 0.52rem 1rem;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+        }
+
+        .segmented-control button[aria-pressed="true"] {
+            background: var(--gold);
+            color: #FFFEFA;
+        }
+
+        .pix-key-box {
+            margin-top: 0.9rem;
+            padding: 0.88rem 1rem;
+            background: var(--paper);
+            border: 1px solid var(--gold-line);
+            border-radius: 4px;
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+            word-break: break-all;
+            user-select: all;
+        }
+
+        .pix-btn-wrap {
+            margin-top: 1.1rem;
+        }
+
+        .qr-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.85rem;
+        }
+
+        .qr-box {
+            width: 214px;
+            height: 214px;
+            padding: 12px;
+            background: #FFFFFF;
+            border: 1px solid var(--gold-line-strong);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-box svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .qr-placeholder {
+            width: 214px;
+            height: 214px;
+            padding: 1.25rem;
+            border: 1px dashed var(--gold-line-strong);
+            background: var(--paper);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            color: var(--ink-muted);
+            font-size: var(--text-sm);
+        }
+
+        .qr-caption {
+            margin: 0;
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+            max-width: 26ch;
+        }
+
+        @media (max-width: 780px) {
+            .pix-layout { grid-template-columns: 1fr; }
+            .pix-btn-wrap .btn-gold { width: 100%; }
+        }
+
+        /* =====================================================================
+           4. CONFIRMAÇÃO WHATSAPP + CARTÃO VIP (SOBRE FUNDO FULL-BLEED DE SOJA)
+           ===================================================================== */
+        .rsvp-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(290px, 410px);
+            gap: clamp(1.75rem, 4.5vw, 3.5rem);
+            margin-top: 1.75rem;
+            align-items: start;
+        }
+
+        .rsvp-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .field-label {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .field-input,
+        .field-select {
+            width: 100%;
+            padding: 0.82rem 0.95rem;
+            border: 1px solid var(--gold-line-strong);
+            border-radius: 4px;
+            background: var(--paper-pure);
+            color: var(--ink);
+            font-size: var(--text-body);
+            outline: none;
+            transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+        }
+
+        .field-input::placeholder {
+            color: var(--ink-muted);
+        }
+
+        .field-input:focus,
+        .field-select:focus {
+            border-color: var(--gold-deep);
+            box-shadow: 0 0 0 3px rgba(184, 128, 32, 0.14);
+        }
+
+        .field-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238C5E10' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.9rem center;
+            padding-right: 2.5rem;
+            cursor: pointer;
+        }
+
+        .field-error {
+            display: none;
+            margin: 0.15rem 0 0;
+            font-size: var(--text-sm);
+            color: var(--warn);
+            font-weight: 500;
+        }
+
+        .field-error.is-visible { display: block; }
+        .field-input.has-error { border-color: var(--warn); }
+
+        .form-two-col {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 0.9rem;
+        }
+
+        @media (max-width: 560px) {
+            .form-two-col { grid-template-columns: 1fr; }
+        }
+
+        /* Cartão VIP Nominal em papel marfim e foil dourado */
+        .vip-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .vip-card {
+            position: relative;
+            padding: 1.75rem 1.65rem;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(214, 157, 52, 0.16) 0%, transparent 48%),
+                linear-gradient(155deg, #FFFEFA 0%, #F5EFE2 100%);
+            border: 1px solid var(--gold-line-strong);
+            box-shadow: 0 18px 42px rgba(28, 26, 23, 0.10);
+            overflow: hidden;
+        }
+
+        .vip-card::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(184, 128, 32, 0.28);
+            pointer-events: none;
+        }
+
+        .vip-watermark {
+            position: absolute;
+            right: -14px;
+            bottom: -14px;
+            width: 150px;
+            height: 150px;
+            opacity: 0.10;
+            color: var(--gold-deep);
+            pointer-events: none;
+        }
+
+        .vip-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            padding-bottom: 1.05rem;
+            border-bottom: 1px solid var(--gold-line);
+            position: relative;
+            z-index: 1;
+        }
+
+        .vip-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .vip-brand img {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+        }
+
+        .vip-brand-name {
+            font-family: var(--font-display);
+            font-size: var(--text-body);
+            font-weight: 700;
+            line-height: 1.12;
+            color: var(--ink);
+        }
+
+        .vip-code {
+            font-size: var(--text-sm);
+            font-weight: 700;
+            color: var(--gold-deep);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .vip-body {
+            padding-block: 1.45rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .vip-event {
+            margin: 0;
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+        }
+
+        .vip-name {
+            margin: 0.35rem 0 0;
+            font-family: var(--font-display);
+            font-size: var(--text-heading);
+            font-weight: 700;
+            line-height: 1.08;
+            color: var(--gold-deep);
+            word-break: break-word;
+        }
+
+        .vip-role {
+            margin: 0.45rem 0 0;
+            font-size: var(--text-body);
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .vip-footer {
+            padding-top: 0.95rem;
+            border-top: 1px solid var(--gold-line);
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: var(--text-sm);
+            color: var(--ink-soft);
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 860px) {
+            .rsvp-layout { grid-template-columns: 1fr; }
+        }
+
+        /* =====================================================================
+           5. RODAPÉ ENXUTO E ELEGANTE
+           ===================================================================== */
+        .site-footer {
+            background: var(--stone-tint);
+            border-top: 1px solid var(--gold-line);
+            padding-block: clamp(2.75rem, 5vw, 4rem) 2.25rem;
+            text-align: center;
+        }
+
+        .footer-quote {
+            margin: 0 auto;
+            max-width: 44ch;
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: var(--text-heading);
+            font-weight: 600;
+            line-height: 1.28;
+            color: var(--ink);
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--gold-line);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+        }
+
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .footer-brand img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        @media (max-width: 640px) {
+            .footer-bottom { justify-content: center; }
+        }
+
+        /* =====================================================================
+           TOAST + PAINEL DO ORGANIZADOR (EDITAR PIX / LOCAL / WHATSAPP)
+           ===================================================================== */
+        .toast {
+            position: fixed;
+            bottom: 1.4rem;
+            left: 50%;
+            transform: translate(-50%, 16px);
+            z-index: 60;
+            background: var(--ink);
+            color: var(--paper-pure);
+            border: 1px solid var(--gold);
+            padding: 0.8rem 1.25rem;
+            border-radius: 4px;
+            box-shadow: 0 16px 38px rgba(28, 26, 23, 0.28);
+            font-size: var(--text-sm);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+            max-width: calc(100vw - 2rem);
+        }
+
+        .toast.is-open {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            background: rgba(28, 26, 23, 0.48);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 220ms var(--ease-out);
+        }
+
+        .drawer-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .organizer-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 80;
+            width: min(440px, 100vw);
+            background: var(--paper-pure);
+            border-left: 1px solid var(--gold-line-strong);
+            padding: 1.65rem;
+            overflow-y: auto;
+            transform: translateX(100%);
+            transition: transform 240ms var(--ease-out);
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .organizer-drawer.is-open {
+            transform: translateX(0);
+        }
+
+        .drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 0.9rem;
+            border-bottom: 1px solid var(--gold-line);
+        }
+
+        .drawer-head h2 {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: var(--text-heading);
+            color: var(--ink);
+        }
+
+        .drawer-close {
+            background: none;
+            border: 1px solid var(--gold-line-strong);
+            color: var(--ink);
+            width: 34px;
+            height: 34px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .drawer-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--gold-line);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho limpo em linha única -->
+    <header id="site-header" class="site-header">
+        <div class="container header-inner">
+            <a href="#topo" class="brand-lockup">
+                <img src="./assets/logo-branco-peres.png" alt="Branco Peres Agribusiness" class="brand-logo" id="brand-logo-img">
+                <span class="brand-wordmark">Branco Peres<span class="brand-suffix"> Agribusiness</span></span>
+            </a>
+            <nav class="site-nav" aria-label="Navegação do convite">
+                <a href="#detalhes" class="nav-hide-sm">Detalhes</a>
+                <a href="#pix">Pix</a>
+                <a href="#confirmar">Confirmar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="topo">
+        <!-- 1. HERO FULL-BLEED: CANA & SOJA AO ENTARDECER -->
+        <section class="hero" aria-label="Convite principal">
+            <div class="hero-bg">
+                <img src="./assets/hero-agro-safra.jpg" alt="Lavouras de cana e soja ao pôr do sol">
+            </div>
+            <div class="hero-veil" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="hero-content">
+                    <p id="personal-greeting" class="hero-greeting" hidden></p>
+                    <h1 class="hero-title">Confraternização Liderança e Supervisão</h1>
+                    <p class="hero-subtitle">
+                        Liderança Logística convida supervisores e lideranças · Sábado, 30 de janeiro de 2027, a partir das 11h00.
+                    </p>
+                    <div class="hero-cta-wrap">
+                        <a href="#confirmar" class="btn-gold">
+                            <span>Confirmar presença</span>
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CONTAGEM + INFORMAÇÕES DIRETAS + SETORES -->
+        <section id="detalhes" class="section essentials-band" aria-label="Detalhes do evento">
+            <div class="container">
+                <div class="countdown-row">
+                    <div class="countdown-title-wrap">
+                        <h2 class="section-heading">Detalhes do encontro</h2>
+                        <div class="inline-actions">
+                            <a id="google-cal-link" href="#" target="_blank" rel="noopener noreferrer" class="text-link">Google Agenda</a>
+                            <button type="button" id="download-ics-btn" class="text-link">Salvar no calendário (.ics)</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div id="countdown-grid" class="countdown-grid" aria-live="polite">
+                            <div class="countdown-unit">
+                                <span id="cd-days" class="countdown-num">00</span>
+                                <span class="countdown-lbl">Dias</span>
+                            </div>
+                            <div class="countdown-unit">
+                                <span id="cd-hours" class="countdown-num">00</span>
+                                <span class="countdown-lbl">Horas</span>
+                            </div>
+                            <div class="countdown-unit">
+                                <span id="cd-minutes" class="countdown-num">00</span>
+                                <span class="countdown-lbl">Min</span>
+                            </div>
+                            <div class="countdown-unit">
+                                <span id="cd-seconds" class="countdown-num">00</span>
+                                <span class="countdown-lbl">Seg</span>
+                            </div>
+                        </div>
+                        <p id="countdown-done" class="countdown-done">Chegou o grande dia.</p>
+                    </div>
+                </div>
+
+                <!-- 4 dados essenciais sem textão -->
+                <div class="facts-grid">
+                    <div class="fact-item">
+                        <span class="fact-label">Data</span>
+                        <span id="info-date" class="fact-value">30 de janeiro de 2027</span>
+                        <span class="fact-sub">Sábado</span>
+                    </div>
+                    <div class="fact-item">
+                        <span class="fact-label">Horário</span>
+                        <span id="info-time" class="fact-value">A partir das 11h00</span>
+                        <span class="fact-sub">Almoço e confraternização</span>
+                    </div>
+                    <div class="fact-item">
+                        <span class="fact-label">Investimento</span>
+                        <span id="info-price" class="fact-value tabular">R$ 100,00</span>
+                        <span class="fact-sub">Por pessoa, via Pix</span>
+                    </div>
+                    <div class="fact-item">
+                        <span class="fact-label">Local</span>
+                        <span id="info-location" class="fact-value">A definir (chácara ou espaço)</span>
+                        <div class="inline-actions" style="margin-top: 0.15rem;">
+                            <a id="maps-link" href="#" target="_blank" rel="noopener noreferrer" class="text-link">Google Maps</a>
+                            <a id="waze-link" href="#" target="_blank" rel="noopener noreferrer" class="text-link">Waze</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Setores integrados (clicáveis para preencher a área na confirmação) -->
+                <div class="sectors-strip">
+                    <span class="sectors-strip-label">Áreas convidadas</span>
+                    <div class="sector-tabs" role="tablist" aria-label="Selecionar área">
+                        <button type="button" class="sector-tab" role="tab" aria-selected="true" data-sector="Logística">Logística (Anfitriã)</button>
+                        <button type="button" class="sector-tab" role="tab" aria-selected="false" data-sector="Tratos Culturais">Tratos Culturais</button>
+                        <button type="button" class="sector-tab" role="tab" aria-selected="false" data-sector="Enfermagem">Enfermagem</button>
+                        <button type="button" class="sector-tab" role="tab" aria-selected="false" data-sector="Administrativo">Administrativo</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PAGAMENTO VIA PIX (COM FUNDO FULL-BLEED DE CANA-DE-AÇÚCAR) -->
+        <section id="pix" class="section bg-band" aria-label="Pagamento via Pix">
+            <img src="./assets/cana-safra.jpg" alt="" class="bg-band-photo" aria-hidden="true" loading="lazy">
+            <div class="bg-band-veil-cana" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="frosted-stage">
+                    <h2 class="section-heading">Pagamento via Pix</h2>
+
+                    <div class="pix-layout">
+                        <div>
+                            <div class="pix-metrics">
+                                <div>
+                                    <span class="fact-label">Valor por pessoa</span>
+                                    <span id="pix-amount-display" class="pix-amount">R$ 100,00</span>
+                                </div>
+                                <div>
+                                    <span class="fact-label">Recebedor</span>
+                                    <span id="pix-receiver-display" class="pix-name">Everton</span>
+                                </div>
+                            </div>
+
+                            <div class="segmented-control" role="group" aria-label="Tipo de código Pix">
+                                <button type="button" id="pix-mode-key" aria-pressed="true">Chave Pix</button>
+                                <button type="button" id="pix-mode-brcode" aria-pressed="false">Copia e Cola</button>
+                            </div>
+
+                            <div id="pix-code-readout" class="pix-key-box" aria-live="polite">
+                                [INSERIR CHAVE PIX DO EVERTON]
+                            </div>
+
+                            <div class="pix-btn-wrap">
+                                <button type="button" id="copy-pix-btn" class="btn-gold">
+                                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-6 12h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z"/>
+                                    </svg>
+                                    <span id="copy-pix-label">Copiar chave Pix</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="qr-panel">
+                            <div id="qr-container" class="qr-placeholder" aria-label="QR Code Pix">
+                                <svg width="38" height="38" fill="none" stroke="#B88020" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 14.25h2.25v2.25H13.5v-2.25zm4.5 0h2.25v2.25H18v-2.25zm-2.25 2.25H18v2.25h-2.25V16.5zm2.25 2.25h2.25V21H18v-2.25zm-4.5 0h2.25V21H13.5v-2.25z"/>
+                                </svg>
+                                <span>QR Code automático</span>
+                            </div>
+                            <p id="qr-caption" class="qr-caption">
+                                Ativado ao inserir a chave Pix real nas configurações.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CONFIRMAÇÃO WHATSAPP + CARTÃO VIP (COM FUNDO FULL-BLEED DE SOJA) -->
+        <section id="confirmar" class="section bg-band" aria-label="Confirmação de presença">
+            <img src="./assets/soja-safra.jpg" alt="" class="bg-band-photo" aria-hidden="true" loading="lazy">
+            <div class="bg-band-veil-soja" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="frosted-stage">
+                    <h2 class="section-heading">Confirmar presença</h2>
+
+                    <div class="rsvp-layout">
+                        <form id="rsvp-form" class="rsvp-form" novalidate>
+                            <div class="field-group">
+                                <label for="guest-name" class="field-label">Seu nome</label>
+                                <input type="text" id="guest-name" name="guest-name" autocomplete="name" placeholder="Ex.: Rafael Silva" class="field-input">
+                                <p id="name-error" class="field-error">Informe seu nome para confirmar.</p>
+                            </div>
+
+                            <div class="form-two-col">
+                                <div class="field-group">
+                                    <label for="guest-area" class="field-label">Sua área</label>
+                                    <select id="guest-area" name="guest-area" class="field-select">
+                                        <option value="Logística">Logística (Colheita, Transporte e Apoio)</option>
+                                        <option value="Tratos Culturais">Tratos Culturais</option>
+                                        <option value="Enfermagem">Enfermagem</option>
+                                        <option value="Administrativo">Administrativo</option>
+                                    </select>
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="guest-role" class="field-label">Função</label>
+                                    <select id="guest-role" name="guest-role" class="field-select">
+                                        <option value="Supervisor">Supervisor</option>
+                                        <option value="Líder">Líder</option>
+                                        <option value="Coordenador">Coordenador</option>
+                                        <option value="Encarregado">Encarregado</option>
+                                        <option value="Convidado">Convidado</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <button type="submit" class="btn-whatsapp">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.094c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.234.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.797-.172 1.5z"/>
+                                    </svg>
+                                    <span id="rsvp-submit-label">Confirmar com Everton no WhatsApp</span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Cartão VIP Nominal ao vivo -->
+                        <div class="vip-wrap">
+                            <div class="vip-card" aria-label="Cartão nominal de presença">
+                                <svg class="vip-watermark" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                    <path d="M58 190V28M58 142c18-16 38-20 56-16M58 96c-20-12-34-14-48-10M58 62c22-18 44-22 64-18"/>
+                                    <path d="M138 188c0-48 8-92 22-130M142 132c-16-8-26-2-32 10 14 8 26 2 32-10zM148 94c16-10 28-4 34 8-14 10-26 4-34-8z"/>
+                                </svg>
+
+                                <div class="vip-top">
+                                    <div class="vip-brand">
+                                        <img src="./assets/logo-branco-peres.png" alt="Logo Branco Peres">
+                                        <span class="vip-brand-name">Branco Peres<br>Agribusiness</span>
+                                    </div>
+                                    <span id="vip-pass-code" class="vip-code">BP-LOG-27</span>
+                                </div>
+
+                                <div class="vip-body">
+                                    <p class="vip-event">Confraternização Liderança e Supervisão</p>
+                                    <p id="vip-guest-name" class="vip-name">Seu Nome Aqui</p>
+                                    <p id="vip-guest-role" class="vip-role">Supervisor · Logística</p>
+                                </div>
+
+                                <div class="vip-footer">
+                                    <span id="vip-date-line" class="tabular">30 jan 2027 · 11h00</span>
+                                    <span>Liderança Logística</span>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; justify-content: flex-end;">
+                                <button type="button" id="download-vip-btn" class="text-link">
+                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"/>
+                                    </svg>
+                                    <span>Baixar cartão nominal (.png)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 5. RODAPÉ -->
+    <footer class="site-footer">
+        <div class="container">
+            <blockquote class="footer-quote">
+                “Grandes líderes não são aqueles que impõem sua autoridade, mas sim os que influenciam pelo exemplo.”
+            </blockquote>
+
+            <div class="footer-bottom">
+                <span class="footer-brand">
+                    <img src="./assets/logo-branco-peres.png" alt="Branco Peres">
+                    <span>Branco Peres Agribusiness · Liderança Logística · 2027</span>
+                </span>
+                <button type="button" id="open-organizer-btn" class="text-link">Editar dados do convite</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <svg width="17" height="17" fill="none" stroke="#D69D34" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toast-message">Concluído.</span>
+    </div>
+
+    <!-- Painel do Organizador -->
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside id="organizer-drawer" class="organizer-drawer" aria-label="Editar dados do convite" aria-hidden="true">
+        <div class="drawer-head">
+            <h2>Dados do convite</h2>
+            <button type="button" id="close-organizer-btn" class="drawer-close" aria-label="Fechar">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="field-group">
+            <label for="cfg-pix" class="field-label">Chave Pix (celular +55, CPF, e-mail ou aleatória)</label>
+            <input type="text" id="cfg-pix" class="field-input" placeholder="+5518999999999">
+        </div>
+        <div class="form-two-col">
+            <div class="field-group">
+                <label for="cfg-receiver" class="field-label">Recebedor</label>
+                <input type="text" id="cfg-receiver" class="field-input">
+            </div>
+            <div class="field-group">
+                <label for="cfg-city" class="field-label">Cidade (Pix)</label>
+                <input type="text" id="cfg-city" class="field-input">
+            </div>
+        </div>
+        <div class="form-two-col">
+            <div class="field-group">
+                <label for="cfg-value" class="field-label">Valor (R$)</label>
+                <input type="number" id="cfg-value" step="0.01" min="0" class="field-input tabular">
+            </div>
+            <div class="field-group">
+                <label for="cfg-whatsapp" class="field-label">WhatsApp (55 + DDD + nº)</label>
+                <input type="text" id="cfg-whatsapp" class="field-input tabular">
+            </div>
+        </div>
+        <div class="field-group">
+            <label for="cfg-location" class="field-label">Local do evento</label>
+            <input type="text" id="cfg-location" class="field-input">
+        </div>
+        <div class="field-group">
+            <label for="cfg-maps" class="field-label">Link do Google Maps</label>
+            <input type="url" id="cfg-maps" class="field-input">
+        </div>
+
+        <div class="drawer-actions">
+            <button type="button" id="apply-config-btn" class="btn-gold" style="width: 100%;">Aplicar alterações</button>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
+                <button type="button" id="copy-share-link-btn" class="text-link">Copiar link pronto</button>
+                <button type="button" id="export-html-btn" class="text-link">Baixar HTML atualizado</button>
+            </div>
+        </div>
+    </aside>
+
+    <script>
+        /* =====================================================================
+           CONFIGURAÇÃO CENTRAL DO CONVITE
+           ===================================================================== */
+        /* CONFIG_START */
+        const CONFIG = {
+            chavePix: "[INSERIR CHAVE PIX DO EVERTON]",
+            nomeRecebedor: "Everton",
+            cidadeRecebedor: "Osvaldo Cruz",
+            valorPix: 100.00,
+            whatsappEverton: "5518999999999",
+            localNome: "A definir (chácara ou espaço)",
+            localMapsUrl: "https://maps.google.com/?q=Osvaldo+Cruz+SP",
+            dataAlvoISO: "2027-01-30T11:00:00-03:00",
+            dataFimISO: "2027-01-30T19:00:00-03:00",
+            dataExtenso: "30 de janeiro de 2027",
+            dataCurta: "30 jan 2027 · 11h00",
+            horarioTexto: "A partir das 11h00"
+        };
+        /* CONFIG_END */
+
+        const SETOR_CODES = {
+            "Logística": "LOG",
+            "Tratos Culturais": "TRC",
+            "Enfermagem": "ENF",
+            "Administrativo": "ADM"
+        };
+
+        let pixMode = "key";
+
+        /* =====================================================================
+           BR CODE PIX (EMVCo + CRC16-CCITT) E QR CODE ISO 18004 PURO
+           ===================================================================== */
+        function sanitizeAscii(text, maxLen) {
+            return String(text || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^A-Za-z0-9 .,-]/g, "")
+                .trim()
+                .slice(0, maxLen);
+        }
+
+        function emvField(id, value) {
+            return id + String(value.length).padStart(2, "0") + value;
+        }
+
+        function crc16CCITT(payload) {
+            let crc = 0xFFFF;
+            for (let i = 0; i < payload.length; i++) {
+                crc ^= payload.charCodeAt(i) << 8;
+                for (let j = 0; j < 8; j++) {
+                    crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
+                }
+            }
+            return crc.toString(16).toUpperCase().padStart(4, "0");
+        }
+
+        function isChavePixReal(chave) {
+            const clean = String(chave || "").trim();
+            return clean.length >= 6 && !clean.includes("[") && !clean.includes("INSERIR");
+        }
+
+        function buildPixBrCode() {
+            const chave = String(CONFIG.chavePix || "").trim();
+            if (!isChavePixReal(chave)) return "";
+            const nome = sanitizeAscii(CONFIG.nomeRecebedor || "EVERTON", 25).toUpperCase() || "EVERTON";
+            const cidade = sanitizeAscii(CONFIG.cidadeRecebedor || "OSVALDO CRUZ", 15).toUpperCase() || "OSVALDO CRUZ";
+            const valor = Number(CONFIG.valorPix || 0);
+
+            const merchantAccount = emvField("00", "br.gov.bcb.pix") + emvField("01", chave);
+            let payload =
+                emvField("00", "01") +
+                emvField("26", merchantAccount) +
+                emvField("52", "0000") +
+                emvField("53", "986");
+            if (valor > 0) payload += emvField("54", valor.toFixed(2));
+            payload +=
+                emvField("58", "BR") +
+                emvField("59", nome) +
+                emvField("60", cidade) +
+                emvField("62", emvField("05", "CONFRATBP27")) +
+                "6304";
+            return payload + crc16CCITT(payload);
+        }
+
+        const QR = (() => {
+            const EXP = new Uint8Array(512);
+            const LOG = new Uint8Array(256);
+            let x = 1;
+            for (let i = 0; i < 255; i++) {
+                EXP[i] = x;
+                LOG[x] = i;
+                x <<= 1;
+                if (x & 0x100) x ^= 0x11D;
+            }
+            for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+            const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]]);
+
+            function rsGenPoly(deg) {
+                let poly = [1];
+                for (let i = 0; i < deg; i++) {
+                    const next = new Array(poly.length + 1).fill(0);
+                    for (let j = 0; j < poly.length; j++) {
+                        next[j] ^= poly[j];
+                        next[j + 1] ^= gfMul(poly[j], EXP[i]);
+                    }
+                    poly = next;
+                }
+                return poly;
+            }
+
+            function rsEncode(data, ecCount) {
+                const gen = rsGenPoly(ecCount);
+                const rem = new Array(ecCount).fill(0);
+                for (let i = 0; i < data.length; i++) {
+                    const factor = data[i] ^ rem[0];
+                    rem.shift();
+                    rem.push(0);
+                    if (factor !== 0) {
+                        for (let j = 0; j < ecCount; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+                    }
+                }
+                return rem;
+            }
+
+            const VERSIONS_M = [
+                [1, 16, 10, 1, 16, 0, 0, []],
+                [2, 28, 16, 1, 28, 0, 0, [6, 18]],
+                [3, 44, 26, 1, 44, 0, 0, [6, 22]],
+                [4, 64, 18, 2, 32, 0, 0, [6, 26]],
+                [5, 86, 24, 2, 43, 0, 0, [6, 30]],
+                [6, 108, 16, 4, 27, 0, 0, [6, 34]],
+                [7, 124, 18, 4, 31, 0, 0, [6, 22, 38]],
+                [8, 154, 22, 2, 38, 2, 39, [6, 24, 42]],
+                [9, 182, 22, 3, 36, 2, 37, [6, 26, 46]],
+                [10, 216, 26, 4, 43, 1, 44, [6, 28, 50]]
+            ];
+
+            function getFormatBits(mask) {
+                const data = (0b00 << 3) | mask;
+                let rem = data << 10;
+                for (let i = 4; i >= 0; i--) if ((rem >> (i + 10)) & 1) rem ^= 0x537 << i;
+                return ((data << 10) | rem) ^ 0x5412;
+            }
+
+            function getVersionBits(ver) {
+                let rem = ver << 12;
+                for (let i = 5; i >= 0; i--) if ((rem >> (i + 12)) & 1) rem ^= 0x1F25 << i;
+                return (ver << 12) | rem;
+            }
+
+            function penaltyScore(mat, size) {
+                let score = 0;
+                for (let r = 0; r < size; r++) {
+                    let run = 1;
+                    for (let c = 1; c < size; c++) {
+                        if (mat[r][c] === mat[r][c - 1]) {
+                            run++;
+                            if (run === 5) score += 3;
+                            else if (run > 5) score += 1;
+                        } else run = 1;
+                    }
+                }
+                for (let c = 0; c < size; c++) {
+                    let run = 1;
+                    for (let r = 1; r < size; r++) {
+                        if (mat[r][c] === mat[r - 1][c]) {
+                            run++;
+                            if (run === 5) score += 3;
+                            else if (run > 5) score += 1;
+                        } else run = 1;
+                    }
+                }
+                for (let r = 0; r < size - 1; r++) {
+                    for (let c = 0; c < size - 1; c++) {
+                        const v = mat[r][c];
+                        if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) score += 3;
+                    }
+                }
+                let dark = 0;
+                for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (mat[r][c]) dark++;
+                score += Math.floor(Math.abs((dark * 100) / (size * size) - 50) / 5) * 10;
+                return score;
+            }
+
+            function maskBit(mask, r, c) {
+                switch (mask) {
+                    case 0: return (r + c) % 2 === 0;
+                    case 1: return r % 2 === 0;
+                    case 2: return c % 3 === 0;
+                    case 3: return (r + c) % 3 === 0;
+                    case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+                    case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+                    case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+                    case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+                    default: return false;
+                }
+            }
+
+            function encode(text) {
+                const bytes = Array.from(new TextEncoder().encode(text));
+                let spec = null;
+                for (const v of VERSIONS_M) {
+                    const countBits = v[0] < 10 ? 8 : 16;
+                    if (bytes.length <= Math.floor((v[1] * 8 - 4 - countBits) / 8)) {
+                        spec = v;
+                        break;
+                    }
+                }
+                if (!spec) return null;
+
+                const [ver, totalDataCW, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data, align] = spec;
+                const size = ver * 4 + 17;
+                const bits = [];
+                const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+                pushBits(0b0100, 4);
+                pushBits(bytes.length, ver < 10 ? 8 : 16);
+                for (const b of bytes) pushBits(b, 8);
+                pushBits(0, Math.min(4, totalDataCW * 8 - bits.length));
+                while (bits.length % 8 !== 0) bits.push(0);
+
+                const dataCW = [];
+                for (let i = 0; i < bits.length; i += 8) {
+                    let b = 0;
+                    for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+                    dataCW.push(b);
+                }
+                const pads = [0xEC, 0x11];
+                let pIdx = 0;
+                while (dataCW.length < totalDataCW) dataCW.push(pads[pIdx++ % 2]);
+
+                const dataBlocks = [], ecBlocks = [];
+                let offset = 0;
+                for (let i = 0; i < g1Blocks; i++) {
+                    const blk = dataCW.slice(offset, offset + g1Data);
+                    offset += g1Data;
+                    dataBlocks.push(blk);
+                    ecBlocks.push(rsEncode(blk, ecPerBlock));
+                }
+                for (let i = 0; i < g2Blocks; i++) {
+                    const blk = dataCW.slice(offset, offset + g2Data);
+                    offset += g2Data;
+                    dataBlocks.push(blk);
+                    ecBlocks.push(rsEncode(blk, ecPerBlock));
+                }
+
+                const finalCW = [];
+                const maxDataLen = Math.max(g1Data, g2Data);
+                for (let i = 0; i < maxDataLen; i++) for (const blk of dataBlocks) if (i < blk.length) finalCW.push(blk[i]);
+                for (let i = 0; i < ecPerBlock; i++) for (const blk of ecBlocks) finalCW.push(blk[i]);
+
+                const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+                const base = Array.from({ length: size }, () => new Uint8Array(size));
+                const setFunc = (r, c, dark) => {
+                    if (r >= 0 && r < size && c >= 0 && c < size) {
+                        isFunc[r][c] = 1;
+                        base[r][c] = dark ? 1 : 0;
+                    }
+                };
+                const drawFinder = (top, left) => {
+                    for (let r = -1; r <= 7; r++) {
+                        for (let c = -1; c <= 7; c++) {
+                            const inside = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                            setFunc(top + r, left + c, inside && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)));
+                        }
+                    }
+                };
+                drawFinder(0, 0);
+                drawFinder(0, size - 7);
+                drawFinder(size - 7, 0);
+
+                for (let i = 8; i < size - 8; i++) {
+                    setFunc(6, i, i % 2 === 0);
+                    setFunc(i, 6, i % 2 === 0);
+                }
+                for (let i = 0; i < align.length; i++) {
+                    for (let j = 0; j < align.length; j++) {
+                        if ((i === 0 && j === 0) || (i === 0 && j === align.length - 1) || (i === align.length - 1 && j === 0)) continue;
+                        const cr = align[i], cc = align[j];
+                        for (let dr = -2; dr <= 2; dr++) {
+                            for (let dc = -2; dc <= 2; dc++) setFunc(cr + dr, cc + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+                        }
+                    }
+                }
+                for (let i = 0; i <= 8; i++) if (i !== 6) { setFunc(8, i, 0); setFunc(i, 8, 0); }
+                for (let i = size - 8; i < size; i++) { setFunc(8, i, 0); setFunc(i, 8, 0); }
+                setFunc(size - 8, 8, 1);
+
+                if (ver >= 7) {
+                    const vBits = getVersionBits(ver);
+                    for (let i = 0; i < 18; i++) {
+                        const bit = (vBits >> i) & 1;
+                        const a = Math.floor(i / 3), b = size - 11 + (i % 3);
+                        setFunc(a, b, bit);
+                        setFunc(b, a, bit);
+                    }
+                }
+
+                const allBits = [];
+                for (const cw of finalCW) for (let b = 7; b >= 0; b--) allBits.push((cw >> b) & 1);
+                let bitIdx = 0, upward = true;
+                for (let col = size - 1; col >= 1; col -= 2) {
+                    if (col === 6) col = 5;
+                    for (let i = 0; i < size; i++) {
+                        const row = upward ? size - 1 - i : i;
+                        for (let dx = 0; dx < 2; dx++) {
+                            const c = col - dx;
+                            if (!isFunc[row][c]) base[row][c] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                        }
+                    }
+                    upward = !upward;
+                }
+
+                let bestMat = null, bestScore = Infinity;
+                for (let mask = 0; mask < 8; mask++) {
+                    const mat = base.map((row, r) => row.map((v, c) => (isFunc[r][c] ? v : (maskBit(mask, r, c) ? v ^ 1 : v))));
+                    const fmt = getFormatBits(mask);
+                    for (let i = 0; i <= 5; i++) mat[8][i] = (fmt >> (14 - i)) & 1;
+                    mat[8][7] = (fmt >> 8) & 1;
+                    mat[8][8] = (fmt >> 7) & 1;
+                    mat[7][8] = (fmt >> 6) & 1;
+                    for (let i = 0; i <= 5; i++) mat[5 - i][8] = (fmt >> (5 - i)) & 1;
+                    for (let i = 0; i < 8; i++) mat[8][size - 1 - i] = (fmt >> i) & 1;
+                    for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+                    const sc = penaltyScore(mat, size);
+                    if (sc < bestScore) { bestScore = sc; bestMat = mat; }
+                }
+                return bestMat;
+            }
+
+            function toSVG(text) {
+                const mat = encode(text);
+                if (!mat) return "";
+                const n = mat.length, quiet = 2, dim = n + quiet * 2;
+                let d = "";
+                for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (mat[r][c]) d += `M${c + quiet},${r + quiet}h1v1h-1z`;
+                return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges"><rect width="${dim}" height="${dim}" fill="#FFFFFF"/><path d="${d}" fill="#1C1A17"/></svg>`;
+            }
+
+            return { encode, toSVG };
+        })();
+
+        /* =====================================================================
+           UTILITÁRIOS
+           ===================================================================== */
+        const formatCurrency = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            document.getElementById("toast-message").textContent = msg;
+            el.classList.add("is-open");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove("is-open"), 3000);
+        }
+
+        async function copyTextSafe(text) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                }
+            } catch (_) {}
+            try {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, 99999);
+                const ok = document.execCommand("copy");
+                document.body.removeChild(ta);
+                return ok;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        /* =====================================================================
+           PARÂMETROS DE URL E SINCRONIZAÇÃO COM A INTERFACE
+           ===================================================================== */
+        function applyUrlParams() {
+            const p = new URLSearchParams(window.location.search);
+            if (p.get("pix")) CONFIG.chavePix = p.get("pix");
+            if (p.get("recebedor")) CONFIG.nomeRecebedor = p.get("recebedor");
+            if (p.get("cidade")) CONFIG.cidadeRecebedor = p.get("cidade");
+            if (p.get("valor")) CONFIG.valorPix = parseFloat(p.get("valor")) || CONFIG.valorPix;
+            if (p.get("whats")) CONFIG.whatsappEverton = p.get("whats").replace(/\D/g, "");
+            if (p.get("local")) CONFIG.localNome = p.get("local");
+            if (p.get("maps")) CONFIG.localMapsUrl = p.get("maps");
+
+            const guest = p.get("convidado");
+            const sector = p.get("setor");
+            const role = p.get("funcao");
+            if (guest) {
+                document.getElementById("guest-name").value = guest;
+                const gEl = document.getElementById("personal-greeting");
+                gEl.textContent = `Convite especial para ${guest}`;
+                gEl.hidden = false;
+            }
+            if (sector && SETOR_CODES[sector]) {
+                document.getElementById("guest-area").value = sector;
+                highlightSectorTab(sector);
+            }
+            if (role) {
+                const sel = document.getElementById("guest-role");
+                for (const opt of sel.options) {
+                    if (opt.value.toLowerCase() === role.toLowerCase()) { sel.value = opt.value; break; }
+                }
+            }
+        }
+
+        function highlightSectorTab(sector) {
+            document.querySelectorAll(".sector-tab").forEach((t) => {
+                t.setAttribute("aria-selected", String(t.dataset.sector === sector));
+            });
+        }
+
+        function renderConfigToUI() {
+            const price = formatCurrency(CONFIG.valorPix);
+            document.getElementById("info-date").textContent = CONFIG.dataExtenso;
+            document.getElementById("info-time").textContent = CONFIG.horarioTexto;
+            document.getElementById("info-price").textContent = price;
+            document.getElementById("info-location").textContent = CONFIG.localNome;
+
+            document.getElementById("maps-link").href = CONFIG.localMapsUrl;
+            const wazeQ = encodeURIComponent(CONFIG.localNome.includes("A definir") ? "Osvaldo Cruz SP" : CONFIG.localNome);
+            document.getElementById("waze-link").href = `https://waze.com/ul?q=${wazeQ}&navigate=yes`;
+
+            document.getElementById("pix-amount-display").textContent = price;
+            document.getElementById("pix-receiver-display").textContent = CONFIG.nomeRecebedor;
+            document.getElementById("rsvp-submit-label").textContent = `Confirmar com ${CONFIG.nomeRecebedor} no WhatsApp`;
+            document.getElementById("vip-date-line").textContent = CONFIG.dataCurta;
+
+            const dtStart = CONFIG.dataAlvoISO.replace(/[-:]/g, "").slice(0, 15);
+            const dtEnd = CONFIG.dataFimISO.replace(/[-:]/g, "").slice(0, 15);
+            const cal = new URLSearchParams({
+                action: "TEMPLATE",
+                text: "Confraternização Liderança e Supervisão · Branco Peres",
+                dates: `${dtStart}/${dtEnd}`,
+                ctz: "America/Sao_Paulo",
+                location: CONFIG.localNome,
+                details: `Confraternização promovida pela Liderança Logística · Contato: ${CONFIG.nomeRecebedor}.`
+            });
+            document.getElementById("google-cal-link").href = `https://calendar.google.com/calendar/render?${cal.toString()}`;
+
+            renderPix();
+            updateVipCard();
+        }
+
+        function renderPix() {
+            const real = isChavePixReal(CONFIG.chavePix);
+            const br = buildPixBrCode();
+            const box = document.getElementById("pix-code-readout");
+            const copyLbl = document.getElementById("copy-pix-label");
+            const qrEl = document.getElementById("qr-container");
+            const qrCap = document.getElementById("qr-caption");
+
+            document.getElementById("pix-mode-key").setAttribute("aria-pressed", String(pixMode === "key"));
+            document.getElementById("pix-mode-brcode").setAttribute("aria-pressed", String(pixMode === "brcode"));
+
+            if (pixMode === "brcode" && real && br) {
+                box.textContent = br;
+                copyLbl.textContent = "Copiar Pix Copia e Cola";
+            } else {
+                box.textContent = CONFIG.chavePix;
+                copyLbl.textContent = "Copiar chave Pix";
+            }
+
+            if (real && br) {
+                const svg = QR.toSVG(br);
+                if (svg) {
+                    qrEl.className = "qr-box";
+                    qrEl.innerHTML = svg;
+                    qrCap.textContent = `Escaneie no app do banco · ${formatCurrency(CONFIG.valorPix)} para ${CONFIG.nomeRecebedor}`;
+                    return;
+                }
+            }
+            qrEl.className = "qr-placeholder";
+            qrEl.innerHTML = `<svg width="38" height="38" fill="none" stroke="#B88020" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 14.25h2.25v2.25H13.5v-2.25zm4.5 0h2.25v2.25H18v-2.25zm-2.25 2.25H18v2.25h-2.25V16.5zm2.25 2.25h2.25V21H18v-2.25zm-4.5 0h2.25V21H13.5v-2.25z"/></svg><span>QR Code automático</span>`;
+            qrCap.textContent = "Ativado ao inserir a chave Pix real nas configurações.";
+        }
+
+        function startCountdown() {
+            const target = new Date(CONFIG.dataAlvoISO).getTime();
+            const dEl = document.getElementById("cd-days");
+            const hEl = document.getElementById("cd-hours");
+            const mEl = document.getElementById("cd-minutes");
+            const sEl = document.getElementById("cd-seconds");
+            const grid = document.getElementById("countdown-grid");
+            const done = document.getElementById("countdown-done");
+
+            function tick() {
+                const diff = target - Date.now();
+                if (diff <= 0) {
+                    grid.style.display = "none";
+                    done.style.display = "block";
+                    return;
+                }
+                dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+                hEl.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+                mEl.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+                sEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+            }
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        function downloadICS() {
+            const dtStart = CONFIG.dataAlvoISO.replace(/[-:]/g, "").slice(0, 15);
+            const dtEnd = CONFIG.dataFimISO.replace(/[-:]/g, "").slice(0, 15);
+            const ics = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Branco Peres Agribusiness//Convite Lideranca//PT-BR",
+                "BEGIN:VEVENT",
+                "UID:confraternizacao-lideranca-bp-2027@brancoperes",
+                `DTSTART;TZID=America/Sao_Paulo:${dtStart}`,
+                `DTEND;TZID=America/Sao_Paulo:${dtEnd}`,
+                "SUMMARY:Confraternização Liderança e Supervisão · Branco Peres",
+                `LOCATION:${CONFIG.localNome}`,
+                `DESCRIPTION:Liderança Logística · Contato: ${CONFIG.nomeRecebedor}`,
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].join("\r\n");
+            const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "confraternizacao-lideranca-bp.ics";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Lembrete (.ics) salvo.");
+        }
+
+        function updateVipCard() {
+            const nameVal = document.getElementById("guest-name").value.trim();
+            const areaVal = document.getElementById("guest-area").value;
+            const roleVal = document.getElementById("guest-role").value;
+            const code = SETOR_CODES[areaVal] || "AGR";
+            document.getElementById("vip-guest-name").textContent = nameVal || "Seu Nome Aqui";
+            document.getElementById("vip-guest-role").textContent = `${roleVal} · ${areaVal}`;
+            document.getElementById("vip-pass-code").textContent = `BP-${code}-27`;
+        }
+
+        function exportVipPNG() {
+            const nameVal = document.getElementById("guest-name").value.trim() || "Convidado Especial";
+            const areaVal = document.getElementById("guest-area").value;
+            const roleVal = document.getElementById("guest-role").value;
+            const code = SETOR_CODES[areaVal] || "AGR";
+
+            const W = 1080, H = 1350;
+            const canvas = document.createElement("canvas");
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext("2d");
+
+            // Papel marfim luminoso com halo dourado
+            const bg = ctx.createLinearGradient(0, 0, W, H);
+            bg.addColorStop(0, "#FFFEFA");
+            bg.addColorStop(1, "#F3EBDC");
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+
+            const halo = ctx.createRadialGradient(W * 0.86, H * 0.14, 20, W * 0.86, H * 0.14, 520);
+            halo.addColorStop(0, "rgba(214, 157, 52, 0.22)");
+            halo.addColorStop(1, "rgba(214, 157, 52, 0)");
+            ctx.fillStyle = halo;
+            ctx.fillRect(0, 0, W, H);
+
+            // Moldura dupla dourada
+            ctx.strokeStyle = "rgba(184, 128, 32, 0.72)";
+            ctx.lineWidth = 3;
+            ctx.strokeRect(48, 48, W - 96, H - 96);
+            ctx.strokeStyle = "rgba(184, 128, 32, 0.30)";
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(68, 68, W - 136, H - 136);
+
+            const logoEl = document.getElementById("brand-logo-img");
+            if (logoEl && logoEl.complete && logoEl.naturalWidth > 0) {
+                try { ctx.drawImage(logoEl, 108, 118, 96, 96); } catch (_) {}
+            }
+
+            ctx.fillStyle = "#1C1A17";
+            ctx.font = "700 38px Georgia, serif";
+            ctx.fillText("Branco Peres Agribusiness", 224, 162);
+            ctx.fillStyle = "#6C655A";
+            ctx.font = "500 24px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillText("Liderança Logística · Cana e Soja", 224, 200);
+
+            ctx.fillStyle = "#8C5E10";
+            ctx.font = "700 24px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.textAlign = "right";
+            ctx.fillText(`BP-${code}-27`, W - 108, 178);
+            ctx.textAlign = "left";
+
+            ctx.strokeStyle = "rgba(184, 128, 32, 0.35)";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(108, 265);
+            ctx.lineTo(W - 108, 265);
+            ctx.stroke();
+
+            ctx.fillStyle = "#6C655A";
+            ctx.font = "500 28px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillText("Confraternização Liderança e Supervisão", 108, 372);
+
+            ctx.fillStyle = "#8C5E10";
+            ctx.font = "700 84px Georgia, serif";
+            const words = nameVal.split(/\s+/);
+            const lines = [];
+            let line = "";
+            for (const w of words) {
+                const test = line ? `${line} ${w}` : w;
+                if (ctx.measureText(test).width > W - 216 && line) { lines.push(line); line = w; }
+                else line = test;
+            }
+            if (line) lines.push(line);
+            let y = 492;
+            for (const ln of lines.slice(0, 3)) { ctx.fillText(ln, 108, y); y += 96; }
+
+            ctx.fillStyle = "#1C1A17";
+            ctx.font = "600 34px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillText(`${roleVal} · ${areaVal}`, 108, y + 24);
+
+            ctx.strokeStyle = "rgba(184, 128, 32, 0.35)";
+            ctx.beginPath();
+            ctx.moveTo(108, 860);
+            ctx.lineTo(W - 108, 860);
+            ctx.stroke();
+
+            ctx.fillStyle = "#6C655A";
+            ctx.font = "500 24px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillText("Data e horário", 108, 932);
+            ctx.fillStyle = "#1C1A17";
+            ctx.font = "600 34px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillText(`Sábado, ${CONFIG.dataExtenso} · 11h00`, 108, 980);
+
+            ctx.fillStyle = "#6C655A";
+            ctx.font = "500 24px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillText("Local", 108, 1055);
+            ctx.fillStyle = "#1C1A17";
+            ctx.font = "600 32px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillText(CONFIG.localNome.slice(0, 48), 108, 1102);
+
+            ctx.fillStyle = "#8C5E10";
+            ctx.font = "italic 30px Georgia, serif";
+            ctx.fillText("“Grandes líderes influenciam pelo exemplo.”", 108, 1218);
+
+            try {
+                const a = document.createElement("a");
+                const slug = sanitizeAscii(nameVal, 28).toLowerCase().replace(/\s+/g, "-") || "convidado";
+                a.download = `cartao-vip-${slug}-bp2027.png`;
+                a.href = canvas.toDataURL("image/png");
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showToast("Cartão nominal salvo em PNG.");
+            } catch (_) {
+                showToast("Não foi possível salvar a imagem neste navegador.");
+            }
+        }
+
+        function setupOrganizerDrawer() {
+            const backdrop = document.getElementById("drawer-backdrop");
+            const drawer = document.getElementById("organizer-drawer");
+            const f = {
+                pix: document.getElementById("cfg-pix"),
+                receiver: document.getElementById("cfg-receiver"),
+                city: document.getElementById("cfg-city"),
+                value: document.getElementById("cfg-value"),
+                whatsapp: document.getElementById("cfg-whatsapp"),
+                location: document.getElementById("cfg-location"),
+                maps: document.getElementById("cfg-maps")
+            };
+
+            const open = () => {
+                f.pix.value = isChavePixReal(CONFIG.chavePix) ? CONFIG.chavePix : "";
+                f.receiver.value = CONFIG.nomeRecebedor;
+                f.city.value = CONFIG.cidadeRecebedor;
+                f.value.value = Number(CONFIG.valorPix).toFixed(2);
+                f.whatsapp.value = CONFIG.whatsappEverton;
+                f.location.value = CONFIG.localNome;
+                f.maps.value = CONFIG.localMapsUrl;
+                backdrop.classList.add("is-open");
+                drawer.classList.add("is-open");
+                backdrop.setAttribute("aria-hidden", "false");
+                drawer.setAttribute("aria-hidden", "false");
+            };
+
+            const close = () => {
+                backdrop.classList.remove("is-open");
+                drawer.classList.remove("is-open");
+                backdrop.setAttribute("aria-hidden", "true");
+                drawer.setAttribute("aria-hidden", "true");
+            };
+
+            const sync = () => {
+                CONFIG.chavePix = f.pix.value.trim() || "[INSERIR CHAVE PIX DO EVERTON]";
+                CONFIG.nomeRecebedor = f.receiver.value.trim() || "Everton";
+                CONFIG.cidadeRecebedor = f.city.value.trim() || "Osvaldo Cruz";
+                CONFIG.valorPix = parseFloat(f.value.value) || 100.00;
+                CONFIG.whatsappEverton = f.whatsapp.value.replace(/\D/g, "") || "5518999999999";
+                CONFIG.localNome = f.location.value.trim() || "A definir (chácara ou espaço)";
+                CONFIG.localMapsUrl = f.maps.value.trim() || "https://maps.google.com/?q=Osvaldo+Cruz+SP";
+            };
+
+            document.getElementById("open-organizer-btn").addEventListener("click", open);
+            document.getElementById("close-organizer-btn").addEventListener("click", close);
+            backdrop.addEventListener("click", close);
+
+            document.getElementById("apply-config-btn").addEventListener("click", () => {
+                sync();
+                renderConfigToUI();
+                close();
+                showToast("Dados atualizados.");
+            });
+
+            document.getElementById("copy-share-link-btn").addEventListener("click", async () => {
+                sync();
+                renderConfigToUI();
+                const url = new URL(window.location.href.split("?")[0]);
+                if (isChavePixReal(CONFIG.chavePix)) url.searchParams.set("pix", CONFIG.chavePix);
+                url.searchParams.set("recebedor", CONFIG.nomeRecebedor);
+                url.searchParams.set("cidade", CONFIG.cidadeRecebedor);
+                url.searchParams.set("valor", Number(CONFIG.valorPix).toFixed(2));
+                url.searchParams.set("whats", CONFIG.whatsappEverton);
+                url.searchParams.set("local", CONFIG.localNome);
+                url.searchParams.set("maps", CONFIG.localMapsUrl);
+                const ok = await copyTextSafe(url.toString());
+                showToast(ok ? "Link configurado copiado." : "Não foi possível copiar o link.");
+            });
+
+            document.getElementById("export-html-btn").addEventListener("click", () => {
+                sync();
+                renderConfigToUI();
+                close();
+                const serialized = `/* CONFIG_START */\n        const CONFIG = ${JSON.stringify(CONFIG, null, 12).replace(/\n\}/, "\n        }")};\n        /* CONFIG_END */`;
+                let doc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                doc = doc.replace(/\/\* CONFIG_START \*\/[\s\S]*?\/\* CONFIG_END \*\//, serialized);
+                const blob = new Blob([doc], { type: "text/html;charset=utf-8" });
+                const u = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = u;
+                a.download = "convite-lideranca-branco-peres.html";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(u);
+                showToast("HTML atualizado baixado.");
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            applyUrlParams();
+            renderConfigToUI();
+            startCountdown();
+            setupOrganizerDrawer();
+
+            const header = document.getElementById("site-header");
+            const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 28);
+            window.addEventListener("scroll", onScroll, { passive: true });
+            onScroll();
+
+            document.querySelectorAll(".sector-tab").forEach((tab) => {
+                tab.addEventListener("click", () => {
+                    const sec = tab.dataset.sector;
+                    highlightSectorTab(sec);
+                    document.getElementById("guest-area").value = sec;
+                    updateVipCard();
+                    showToast(`Área selecionada: ${sec}.`);
+                });
+            });
+
+            document.getElementById("download-ics-btn").addEventListener("click", downloadICS);
+
+            document.getElementById("pix-mode-key").addEventListener("click", () => {
+                pixMode = "key";
+                renderPix();
+            });
+            document.getElementById("pix-mode-brcode").addEventListener("click", () => {
+                if (!isChavePixReal(CONFIG.chavePix)) {
+                    showToast("Configure a chave Pix real para gerar o Copia e Cola.");
+                    return;
+                }
+                pixMode = "brcode";
+                renderPix();
+            });
+
+            let pixTimer;
+            document.getElementById("copy-pix-btn").addEventListener("click", async () => {
+                const txt = document.getElementById("pix-code-readout").textContent.trim();
+                const ok = await copyTextSafe(txt);
+                const lbl = document.getElementById("copy-pix-label");
+                if (ok) {
+                    const prev = lbl.textContent;
+                    lbl.textContent = "Copiado";
+                    showToast("Pix copiado para a área de transferência.");
+                    clearTimeout(pixTimer);
+                    pixTimer = setTimeout(() => { lbl.textContent = prev; }, 2400);
+                } else {
+                    showToast("Selecione o código acima para copiar.");
+                }
+            });
+
+            const nameInput = document.getElementById("guest-name");
+            const areaSelect = document.getElementById("guest-area");
+            const roleSelect = document.getElementById("guest-role");
+            const nameError = document.getElementById("name-error");
+
+            nameInput.addEventListener("input", () => {
+                if (nameInput.value.trim()) {
+                    nameError.classList.remove("is-visible");
+                    nameInput.classList.remove("has-error");
+                }
+                updateVipCard();
+            });
+            areaSelect.addEventListener("change", () => {
+                highlightSectorTab(areaSelect.value);
+                updateVipCard();
+            });
+            roleSelect.addEventListener("change", updateVipCard);
+            document.getElementById("download-vip-btn").addEventListener("click", exportVipPNG);
+
+            document.getElementById("rsvp-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const nome = nameInput.value.trim();
+                if (!nome) {
+                    nameError.classList.add("is-visible");
+                    nameInput.classList.add("has-error");
+                    nameInput.focus();
+                    return;
+                }
+                const msg = [
+                    `Olá, ${CONFIG.nomeRecebedor}! Confirmo minha presença na Confraternização Liderança e Supervisão (${CONFIG.dataCurta}).`,
+                    `Nome: ${nome}`,
+                    `Função: ${roleSelect.value}`,
+                    `Área: ${areaSelect.value}`,
+                    "Segue em anexo o comprovante do Pix."
+                ].join("\n");
+                window.open(`https://wa.me/${CONFIG.whatsappEverton}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+            });
+
+            if (new URLSearchParams(window.location.search).get("editar") === "1") {
+                document.getElementById("open-organizer-btn").click();
+            }
+        });
+    </script>
+</body>
+</html>
