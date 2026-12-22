@@ -1017,7 +1017,7 @@
                         <div class="fact-item">
                             <span class="fact-label">Contribuição</span>
                             <span class="fact-value tabular">Homem R$ 100,00 · Mulher R$ 50,00</span>
-                            <span class="fact-sub">Pix para Everton</span>
+                            <span class="fact-sub">Pix para Denis</span>
                         </div>
                         <div class="fact-item">
                             <span class="fact-label">Local</span>
@@ -1115,7 +1115,7 @@
             <div class="container">
                 <h2 class="section-heading">Pagamento via Pix</h2>
                 <p class="section-sub">
-                    Selecione o valor abaixo (Homem R$ 100,00 · Mulher R$ 50,00). O Pix Copia e Cola e o QR Code já saem preenchidos para o Everton — basta confirmar no banco e enviar o comprovante no grupo.
+                    Selecione o valor abaixo (Homem R$ 100,00 · Mulher R$ 50,00). O Pix Copia e Cola e o QR Code já saem preenchidos para o Denis — basta confirmar no banco e enviar o comprovante no grupo.
                 </p>
 
                 <div class="pix-layout">
@@ -1138,17 +1138,17 @@
                             </div>
                             <div>
                                 <span class="metric-label">Recebedor</span>
-                                <span id="pix-receiver-display" class="pix-name">Everton · CPF 226.933.558-93</span>
+                                <span id="pix-receiver-display" class="pix-name">Denis · Celular 18996141957</span>
                             </div>
                         </div>
 
                         <div class="segmented-control" role="group" aria-label="Formato do Pix">
                             <button type="button" id="pix-mode-brcode" aria-pressed="true">Pix Copia e Cola</button>
-                            <button type="button" id="pix-mode-key" aria-pressed="false">Chave CPF</button>
+                            <button type="button" id="pix-mode-key" aria-pressed="false">Chave Celular</button>
                         </div>
 
                         <div id="pix-code-readout" class="pix-key-box" aria-live="polite">
-                            226.933.558-93
+                            18996141957
                         </div>
 
                         <div style="margin-top: 1.15rem;">
@@ -1164,7 +1164,7 @@
                     <div class="qr-stage">
                         <div id="qr-container" class="qr-box" aria-label="QR Code Pix"></div>
                         <p id="qr-caption" class="qr-caption">
-                            Escaneie no app do banco · R$ 100,00 para Everton
+                            Escaneie no app do banco · R$ 100,00 para Denis
                         </p>
                     </div>
                 </div>
@@ -1199,8 +1199,8 @@
         /* CONFIG_START */
         const CONFIG = {
             whatsappGrupoUrl: "https://chat.whatsapp.com/JDMWQYd1UN47wlcCAjgzF3?s=cl&p=a&iam=2",
-            chavePix: "226.933.558-93",
-            nomeRecebedor: "Everton",
+            chavePix: "18996141957",
+            nomeRecebedor: "Denis",
             cidadeRecebedor: "Adamantina",
             valorPix: 100.00,
             valorPixMulher: 50.00,
@@ -1231,6 +1231,13 @@
             const raw = String(chave || "").trim();
             if (/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(raw) || /^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/.test(raw)) {
                 return raw.replace(/\D/g, "");
+            }
+            const digits = raw.replace(/\D/g, "");
+            if (raw.startsWith("+") && digits.length >= 12) {
+                return "+" + digits;
+            }
+            if (/^[\d\s().-]+$/.test(raw) && (digits.length === 10 || digits.length === 11)) {
+                return "+55" + digits;
             }
             return raw;
         }
@@ -1263,7 +1270,7 @@
         function buildPixBrCode() {
             const chave = normalizePixKeyForEmv(CONFIG.chavePix);
             if (!isChavePixReal(chave)) return "";
-            const nome = sanitizeAscii(CONFIG.nomeRecebedor || "EVERTON", 25).toUpperCase() || "EVERTON";
+            const nome = sanitizeAscii(CONFIG.nomeRecebedor || "DENIS", 25).toUpperCase() || "DENIS";
             const cidade = sanitizeAscii(CONFIG.cidadeRecebedor || "ADAMANTINA", 15).toUpperCase() || "ADAMANTINA";
             const valor = getSelectedPixAmount();
 
@@ -1592,7 +1599,7 @@
 
             document.getElementById("pix-tier-padrao-price").textContent = formatCurrency(CONFIG.valorPix);
             document.getElementById("pix-tier-mulher-price").textContent = formatCurrency(CONFIG.valorPixMulher);
-            document.getElementById("pix-receiver-display").textContent = `${CONFIG.nomeRecebedor} · CPF ${CONFIG.chavePix}`;
+            document.getElementById("pix-receiver-display").textContent = `${CONFIG.nomeRecebedor} · Celular ${CONFIG.chavePix}`;
             document.getElementById("whatsapp-group-btn").href = CONFIG.whatsappGrupoUrl;
 
             const dtStart = CONFIG.dataAlvoISO.replace(/[-:]/g, "").slice(0, 15);
@@ -1630,7 +1637,7 @@
                 copyLbl.textContent = "Copiar Pix Copia e Cola";
             } else {
                 box.textContent = CONFIG.chavePix;
-                copyLbl.textContent = "Copiar chave CPF";
+                copyLbl.textContent = "Copiar chave celular";
             }
 
             if (real && br) {
